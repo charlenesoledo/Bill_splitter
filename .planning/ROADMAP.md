@@ -44,7 +44,15 @@ Plans:
   3. User can select a tip percentage (15%, 18%, or 20%) and choose equal or proportional split mode
   4. User can enter tax as a dollar amount and choose equal or proportional split mode
   5. All inputs work correctly on a mobile device (iOS Safari and Android Chrome keyboard behavior is correct)
-**Plans**: TBD
+**Plans**: 6 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Install test infrastructure (testing-library, jsdom, shadcn components), implement parseDollarsToCents utility, write RED Wave 0 test stubs
+- [ ] 02-02-PLAN.md — Implement App.tsx useReducer with complete BillInput state machine and section layout skeleton
+- [ ] 02-03-PLAN.md — Implement PeopleSection component and wire into App.tsx (PEOP-01)
+- [ ] 02-04-PLAN.md — Implement ItemsSection component and wire into App.tsx (ITEM-01/02/03)
+- [ ] 02-05-PLAN.md — Implement TipSection and TaxSection components and wire into App.tsx (TIP-01/02/03, TAX-01/02)
+- [ ] 02-06-PLAN.md — Human verification checkpoint: all four sections on desktop and mobile
 
 ### Phase 3: Summary and Copy
 **Goal**: Users see accurate per-person totals and can share the result
@@ -64,5 +72,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/2 | Not started | - |
-| 2. Input UI | 0/TBD | Not started | - |
+| 2. Input UI | 0/6 | Not started | - |
 | 3. Summary and Copy | 0/TBD | Not started | - |
