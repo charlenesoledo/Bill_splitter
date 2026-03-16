@@ -57,11 +57,11 @@ Font: Geist Variable at all sizes. No fallback size needed — variable font han
 | Role | Size | Tailwind | Weight | Line Height | Usage |
 |------|------|----------|--------|-------------|-------|
 | Body | 16px | `text-base` | 400 (regular) | 1.5 | Input placeholder text, helper text, badge labels |
-| Label | 14px | `text-sm` | 500 (medium) | 1.4 | Form field labels (`<Label>`), section sub-labels (e.g. "Split:") |
+| Label | 14px | `text-sm` | 400 (regular) | 1.4 | Form field labels (`<Label>`), section sub-labels (e.g. "Split:") |
 | Heading | 20px | `text-xl` | 600 (semibold) | 1.2 | Section headings: "People", "Items", "Tip", "Tax" |
 | Display | 28px | `text-2xl` | 600 (semibold) | 1.1 | App title / page-level heading only |
 
-Weights in use: **400** (regular) and **600** (semibold). 500 is acceptable for labels only — do not use 700+ anywhere in Phase 2.
+Weights in use: **400** (regular) and **600** (semibold). Do not use 700+ anywhere in Phase 2.
 
 ---
 
@@ -217,7 +217,7 @@ Android keyboard overlap: Apply `scrollIntoView` on `onFocus` of bottom-of-page 
 | Tax split proportional option | "Proportional" | REQUIREMENTS.md TAX-02 |
 | Empty state — no people yet | "Add people to get started" | RESEARCH.md Pitfall 5 |
 | Empty state — items disabled hint | "Add at least one person before adding items" | RESEARCH.md Pitfall 5 |
-| Empty state — no items yet | "No items yet" | default |
+| Empty state — no items yet | "Add an item above to get started" | ui-checker revision |
 
 ### Error / Edge States
 
