@@ -28,7 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Per-person totals always sum exactly to the bill total (rounding invariant holds in all test cases)
   4. Proportional tip and tax distribution produces correct per-person shares with no NaN for zero-subtotal edge cases
   5. All edge cases pass: single person, all items shared, zero-price items, everyone with equal subtotals
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold project with Vite 6 + Tailwind v4 + shadcn + Vitest; write RED test stubs
+- [ ] 01-02-PLAN.md — Implement calculation engine (types, rounding, calculateBill); turn all tests GREEN
 
 ### Phase 2: Input UI
 **Goal**: Users can enter people, items, tip, and tax and see the calculation engine respond
@@ -59,6 +63,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/2 | Not started | - |
 | 2. Input UI | 0/TBD | Not started | - |
 | 3. Summary and Copy | 0/TBD | Not started | - |
