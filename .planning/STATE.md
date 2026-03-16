@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-foundation-01-PLAN.md
-last_updated: "2026-03-16T09:00:29.188Z"
+stopped_at: Completed 01-foundation-02-PLAN.md
+last_updated: "2026-03-16T09:04:14.527Z"
 last_activity: 2026-03-16 — Roadmap created
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -51,6 +51,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 6 | 2 tasks | 8 files |
+| Phase 01-foundation P02 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,9 @@ Recent decisions affecting current work:
 - Phase 1: Build and test calculation engine in complete isolation before introducing UI complexity
 - [Phase 01-foundation]: Exclude *.test.ts from tsconfig.app.json build to allow RED TDD state with clean npm run build
 - [Phase 01-foundation]: Add @/* path alias to tsconfig and vite.config.ts — required by shadcn component resolution
+- [Phase 01-foundation]: grandTotalCents derived from perPerson.reduce() to guarantee rounding invariant by construction
+- [Phase 01-foundation]: Shared items split via distributeEqually (equal split regardless of per-person subtotal)
+- [Phase 01-foundation]: tipTotalCents uses Math.round (not Math.floor) on bill * tipPercent / 100
 
 ### Pending Todos
 
@@ -77,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T09:00:29.186Z
-Stopped at: Completed 01-foundation-01-PLAN.md
+Last session: 2026-03-16T09:04:14.525Z
+Stopped at: Completed 01-foundation-02-PLAN.md
 Resume file: None
