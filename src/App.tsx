@@ -3,6 +3,8 @@ import type { BillInput, BillItem, TipSplitMode, TaxSplitMode } from '@/engine/t
 import { calculateBill } from '@/engine/calculate'
 import PeopleSection from '@/components/PeopleSection'
 import ItemsSection from '@/components/ItemsSection'
+import TipSection from '@/components/TipSection'
+import TaxSection from '@/components/TaxSection'
 
 // ─── Action type (exported — section components use this for dispatch typing) ─
 export type BillAction =
@@ -68,15 +70,9 @@ export default function App() {
 
         <ItemsSection people={billInput.people} items={billInput.items} dispatch={dispatch} />
 
-        {/* TipSection — Plan 05 */}
-        <div data-section="tip">
-          {/* placeholder: replaced in Plan 05 */}
-        </div>
+        <TipSection tipPercent={billInput.tipPercent} tipSplitMode={billInput.tipSplitMode} dispatch={dispatch} />
 
-        {/* TaxSection — Plan 05 */}
-        <div data-section="tax">
-          {/* placeholder: replaced in Plan 05 */}
-        </div>
+        <TaxSection taxCents={billInput.taxCents} taxSplitMode={billInput.taxSplitMode} dispatch={dispatch} />
       </div>
     </div>
   )
