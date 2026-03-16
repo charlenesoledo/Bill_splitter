@@ -1,6 +1,8 @@
 import { useReducer, useMemo } from 'react'
 import type { BillInput, BillItem, TipSplitMode, TaxSplitMode } from '@/engine/types'
 import { calculateBill } from '@/engine/calculate'
+import PeopleSection from '@/components/PeopleSection'
+import ItemsSection from '@/components/ItemsSection'
 
 // ─── Action type (exported — section components use this for dispatch typing) ─
 export type BillAction =
@@ -48,7 +50,6 @@ function billReducer(state: BillInput, action: BillAction): BillInput {
 // ─── App ─────────────────────────────────────────────────────────────────────
 export default function App() {
   const [billInput, dispatch] = useReducer(billReducer, initialState)
-  void dispatch // dispatch is passed to section components in Wave 3
 
   // calculateBill only when people exist — avoids divide-by-zero in proportional splits
   const result = useMemo(
@@ -63,15 +64,9 @@ export default function App() {
       <h1 className="text-2xl font-semibold mb-8">Bill Splitter</h1>
 
       <div className="space-y-8">
-        {/* PeopleSection — Plan 03 */}
-        <div data-section="people">
-          {/* placeholder: replaced in Plan 03 */}
-        </div>
+        <PeopleSection people={billInput.people} dispatch={dispatch} />
 
-        {/* ItemsSection — Plan 04 */}
-        <div data-section="items">
-          {/* placeholder: replaced in Plan 04 */}
-        </div>
+        <ItemsSection people={billInput.people} items={billInput.items} dispatch={dispatch} />
 
         {/* TipSection — Plan 05 */}
         <div data-section="tip">
