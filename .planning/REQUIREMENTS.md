@@ -64,23 +64,23 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PEOP-01 | — | Pending |
-| ITEM-01 | — | Pending |
-| ITEM-02 | — | Pending |
-| ITEM-03 | — | Pending |
-| TIP-01 | — | Pending |
-| TIP-02 | — | Pending |
-| TIP-03 | — | Pending |
-| TAX-01 | — | Pending |
-| TAX-02 | — | Pending |
-| SUMM-01 | — | Pending |
-| SUMM-02 | — | Pending |
+| PEOP-01 | Phase 2 | Pending |
+| ITEM-01 | Phase 2 | Pending |
+| ITEM-02 | Phase 2 | Pending |
+| ITEM-03 | Phase 2 | Pending |
+| TIP-01 | Phase 2 | Pending |
+| TIP-02 | Phase 2 | Pending |
+| TIP-03 | Phase 2 | Pending |
+| TAX-01 | Phase 2 | Pending |
+| TAX-02 | Phase 2 | Pending |
+| SUMM-01 | Phase 3 | Pending |
+| SUMM-02 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 11 total
-- Mapped to phases: 0 (roadmap pending)
-- Unmapped: 11 ⚠️
+- Mapped to phases: 11
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-16*
-*Last updated: 2026-03-16 after initial definition*
+*Last updated: 2026-03-16 after roadmap creation*
