@@ -72,5 +72,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/2 | Not started | - |
-| 2. Input UI | 0/6 | Not started | - |
+| 2. Input UI | 1/6 | In Progress|  |
 | 3. Summary and Copy | 0/TBD | Not started | - |

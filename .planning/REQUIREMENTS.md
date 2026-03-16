@@ -7,24 +7,24 @@
 
 ### People
 
-- [ ] **PEOP-01**: User can add people to the bill by name
+- [x] **PEOP-01**: User can add people to the bill by name
 
 ### Items
 
-- [ ] **ITEM-01**: User can add items with a name and price
-- [ ] **ITEM-02**: User can assign an item to one specific person
-- [ ] **ITEM-03**: User can mark an item as shared (split equally among all people)
+- [x] **ITEM-01**: User can add items with a name and price
+- [x] **ITEM-02**: User can assign an item to one specific person
+- [x] **ITEM-03**: User can mark an item as shared (split equally among all people)
 
 ### Tip
 
-- [ ] **TIP-01**: User can select a tip percentage from presets (15%, 18%, 20%)
-- [ ] **TIP-02**: User can split tip equally among all people
-- [ ] **TIP-03**: User can split tip proportionally based on each person's item subtotal
+- [x] **TIP-01**: User can select a tip percentage from presets (15%, 18%, 20%)
+- [x] **TIP-02**: User can split tip equally among all people
+- [x] **TIP-03**: User can split tip proportionally based on each person's item subtotal
 
 ### Tax
 
-- [ ] **TAX-01**: User can enter tax as a dollar amount
-- [ ] **TAX-02**: User can split tax proportionally based on each person's item subtotal
+- [x] **TAX-01**: User can enter tax as a dollar amount
+- [x] **TAX-02**: User can split tax proportionally based on each person's item subtotal
 
 ### Summary
 
@@ -64,15 +64,15 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PEOP-01 | Phase 2 | Pending |
-| ITEM-01 | Phase 2 | Pending |
-| ITEM-02 | Phase 2 | Pending |
-| ITEM-03 | Phase 2 | Pending |
-| TIP-01 | Phase 2 | Pending |
-| TIP-02 | Phase 2 | Pending |
-| TIP-03 | Phase 2 | Pending |
-| TAX-01 | Phase 2 | Pending |
-| TAX-02 | Phase 2 | Pending |
+| PEOP-01 | Phase 2 | Complete |
+| ITEM-01 | Phase 2 | Complete |
+| ITEM-02 | Phase 2 | Complete |
+| ITEM-03 | Phase 2 | Complete |
+| TIP-01 | Phase 2 | Complete |
+| TIP-02 | Phase 2 | Complete |
+| TIP-03 | Phase 2 | Complete |
+| TAX-01 | Phase 2 | Complete |
+| TAX-02 | Phase 2 | Complete |
 | SUMM-01 | Phase 3 | Pending |
 | SUMM-02 | Phase 3 | Pending |
 
