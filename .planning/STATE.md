@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-input-ui-01-PLAN.md
-last_updated: "2026-03-16T15:46:25.297Z"
+stopped_at: Completed 02-input-ui-02-PLAN.md
+last_updated: "2026-03-16T15:49:49.996Z"
 last_activity: 2026-03-16 — Roadmap created
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 8
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-foundation P01 | 6 | 2 tasks | 8 files |
 | Phase 01-foundation P02 | 2 | 2 tasks | 3 files |
 | Phase 02-input-ui P01 | 4min | 2 tasks | 12 files |
+| Phase 02-input-ui P02 | 1 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: tipTotalCents uses Math.round (not Math.floor) on bill * tipPercent / 100
 - [Phase 02-input-ui]: Per-file jsdom override (// @vitest-environment jsdom) chosen over global config change to preserve Phase 1 node environment
 - [Phase 02-input-ui]: parseDollarsToCents replaces comma before stripping non-numeric chars to correctly handle iOS decimal comma (12,99 → 1299)
+- [Phase 02-input-ui]: void dispatch pattern used to suppress unused-variable TS error until Wave 3 wires section components
+- [Phase 02-input-ui]: Person import removed from App.tsx (unused directly — used indirectly via BillInput state shape)
 
 ### Pending Todos
 
@@ -84,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-16T15:46:25.296Z
-Stopped at: Completed 02-input-ui-01-PLAN.md
+Last session: 2026-03-16T15:49:49.994Z
+Stopped at: Completed 02-input-ui-02-PLAN.md
 Resume file: None
