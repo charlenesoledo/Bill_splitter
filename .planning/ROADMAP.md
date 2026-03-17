@@ -78,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/2 | Not started | - |
 | 2. Input UI | 1/6 | In Progress|  |
-| 3. Summary and Copy | 0/3 | Not started | - |
+| 3. Summary and Copy | 1/3 | In Progress|  |

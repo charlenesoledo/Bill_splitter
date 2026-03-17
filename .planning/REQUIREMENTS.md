@@ -28,8 +28,8 @@
 
 ### Summary
 
-- [ ] **SUMM-01**: User sees per-person totals ("Sarah owes $34.50") with correct rounding that sums to bill total
-- [ ] **SUMM-02**: User can copy the bill summary as text
+- [x] **SUMM-01**: User sees per-person totals ("Sarah owes $34.50") with correct rounding that sums to bill total
+- [x] **SUMM-02**: User can copy the bill summary as text
 
 ## v2 Requirements
 
@@ -73,8 +73,8 @@
 | TIP-03 | Phase 2 | Complete |
 | TAX-01 | Phase 2 | Complete |
 | TAX-02 | Phase 2 | Complete |
-| SUMM-01 | Phase 3 | Pending |
-| SUMM-02 | Phase 3 | Pending |
+| SUMM-01 | Phase 3 | Complete |
+| SUMM-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 11 total
