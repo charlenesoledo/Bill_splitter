@@ -1,10 +1,11 @@
 ---
 phase: 2
 slug: input-ui
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: verified
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-16
+audited: 2026-03-17
 ---
 
 # Phase 2 — Validation Strategy
@@ -38,11 +39,11 @@ created: 2026-03-16
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 2-W0-01 | Wave 0 | 0 | PEOP-01 | unit (component) | `npx vitest run src/components/PeopleSection.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-W0-02 | Wave 0 | 0 | ITEM-01/02/03 | unit (component) | `npx vitest run src/components/ItemsSection.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-W0-03 | Wave 0 | 0 | TIP-01/02/03 | unit (component) | `npx vitest run src/components/TipSection.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-W0-04 | Wave 0 | 0 | TAX-01/02 | unit (component) | `npx vitest run src/components/TaxSection.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-W0-05 | Wave 0 | 0 | TAX-01/ITEM-01 | unit (util) | `npx vitest run src/lib/parseDollarsToCents.test.ts` | ❌ W0 | ⬜ pending |
+| 2-W0-01 | Wave 0 | 0 | PEOP-01 | unit (component) | `npx vitest run src/components/PeopleSection.test.tsx` | ✅ | ✅ green |
+| 2-W0-02 | Wave 0 | 0 | ITEM-01/02/03 | unit (component) | `npx vitest run src/components/ItemsSection.test.tsx` | ✅ | ✅ green |
+| 2-W0-03 | Wave 0 | 0 | TIP-01/02/03 | unit (component) | `npx vitest run src/components/TipSection.test.tsx` | ✅ | ✅ green |
+| 2-W0-04 | Wave 0 | 0 | TAX-01/02 | unit (component) | `npx vitest run src/components/TaxSection.test.tsx` | ✅ | ✅ green |
+| 2-W0-05 | Wave 0 | 0 | TAX-01/ITEM-01 | unit (util) | `npx vitest run src/lib/parseDollarsToCents.test.ts` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -50,13 +51,13 @@ created: 2026-03-16
 
 ## Wave 0 Requirements
 
-- [ ] `src/components/PeopleSection.test.tsx` — stubs for PEOP-01
-- [ ] `src/components/ItemsSection.test.tsx` — stubs for ITEM-01, ITEM-02, ITEM-03
-- [ ] `src/components/TipSection.test.tsx` — stubs for TIP-01, TIP-02, TIP-03
-- [ ] `src/components/TaxSection.test.tsx` — stubs for TAX-01, TAX-02
-- [ ] `src/lib/parseDollarsToCents.test.ts` — dollar→cents conversion edge cases (comma decimal, NaN, empty string)
-- [ ] Install: `npm install -D @testing-library/react @testing-library/user-event @testing-library/jest-dom jsdom`
-- [ ] Add `// @vitest-environment jsdom` to each component test file (per-file override — does not break Phase 1 node tests)
+- [x] `src/components/PeopleSection.test.tsx` — stubs for PEOP-01
+- [x] `src/components/ItemsSection.test.tsx` — stubs for ITEM-01, ITEM-02, ITEM-03
+- [x] `src/components/TipSection.test.tsx` — stubs for TIP-01, TIP-02, TIP-03
+- [x] `src/components/TaxSection.test.tsx` — stubs for TAX-01, TAX-02
+- [x] `src/lib/parseDollarsToCents.test.ts` — dollar→cents conversion edge cases (comma decimal, NaN, empty string)
+- [x] Install: `npm install -D @testing-library/react @testing-library/user-event @testing-library/jest-dom jsdom`
+- [x] Add `// @vitest-environment jsdom` to each component test file (per-file override — does not break Phase 1 node tests)
 
 ---
 
@@ -72,11 +73,24 @@ created: 2026-03-16
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 5s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 5s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** 2026-03-17 — auto-audited by /gsd:validate-phase
+
+---
+
+## Validation Audit 2026-03-17
+
+| Metric | Count |
+|--------|-------|
+| Gaps found | 0 |
+| Resolved | 0 |
+| Escalated | 0 |
+| Tests passing | 62 |
+| Test files | 7 |
+| Suite runtime | ~1.1s |
