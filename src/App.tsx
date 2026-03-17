@@ -5,6 +5,7 @@ import PeopleSection from '@/components/PeopleSection'
 import ItemsSection from '@/components/ItemsSection'
 import TipSection from '@/components/TipSection'
 import TaxSection from '@/components/TaxSection'
+import SummarySection from '@/components/SummarySection'
 
 // ─── Action type (exported — section components use this for dispatch typing) ─
 export type BillAction =
@@ -59,8 +60,6 @@ export default function App() {
     [billInput]
   )
 
-  void result // result will be used by section components in Wave 3
-
   return (
     <div className="max-w-md mx-auto px-4 py-12">
       <h1 className="text-2xl font-semibold mb-8">Bill Splitter</h1>
@@ -73,6 +72,8 @@ export default function App() {
         <TipSection tipPercent={billInput.tipPercent} tipSplitMode={billInput.tipSplitMode} dispatch={dispatch} />
 
         <TaxSection taxCents={billInput.taxCents} taxSplitMode={billInput.taxSplitMode} dispatch={dispatch} />
+
+        <SummarySection result={result} />
       </div>
     </div>
   )
