@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SummarySection from '@/components/SummarySection'
 import type { BillResult } from '@/engine/types'
@@ -26,10 +26,16 @@ const zeroPersonResult: BillResult = {
   grandTotalCents: 0,
 }
 
+// Define clipboard mock at module scope so it's accessible across tests
+const writeTextMock = vi.fn().mockResolvedValue(undefined)
+Object.defineProperty(navigator, 'clipboard', {
+  value: { writeText: writeTextMock },
+  writable: true,
+  configurable: true,
+})
+
 beforeEach(() => {
-  Object.assign(navigator, {
-    clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
-  })
+  writeTextMock.mockClear()
 })
 
 describe('SummarySection (SUMM-01 — per-person totals)', () => {
@@ -48,7 +54,8 @@ describe('SummarySection (SUMM-01 — per-person totals)', () => {
     render(<SummarySection result={sampleResult} />)
     const itemsLabels = screen.getAllByText('Items')
     expect(itemsLabels.length).toBeGreaterThan(0)
-    expect(screen.getByText('$28.00')).toBeInTheDocument()
+    // Sarah subtotalCents=2800 → $28.00 appears (also Marcus totalCents=2800)
+    expect(screen.getAllByText('$28.00').length).toBeGreaterThan(0)
   })
 
   it('renders Tip label and formatted cents value ($4.50 for 450 cents)', () => {
@@ -94,10 +101,13 @@ describe('SummarySection (SUMM-02 — clipboard copy)', () => {
   })
 
   it('clicking Copy button calls navigator.clipboard.writeText with correct plain-text format', async () => {
-    const user = userEvent.setup()
     render(<SummarySection result={sampleResult} />)
-    await user.click(screen.getByRole('button', { name: /copy summary/i }))
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /copy summary/i }))
+      // Flush the async clipboard promise
+      await Promise.resolve()
+    })
+    expect(writeTextMock).toHaveBeenCalledWith(
       'Bill split:\nSarah: $34.50\nMarcus: $28.00\nTotal: $62.50'
     )
   })
@@ -111,11 +121,17 @@ describe('SummarySection (SUMM-02 — clipboard copy)', () => {
 
   it('Copy button label reverts to "Copy Summary" after 2000ms', async () => {
     vi.useFakeTimers()
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     render(<SummarySection result={sampleResult} />)
-    await user.click(screen.getByRole('button', { name: /copy summary/i }))
+    const button = screen.getByRole('button', { name: /copy summary/i })
+    await act(async () => {
+      fireEvent.click(button)
+      // Let the promise from clipboard.writeText resolve
+      await Promise.resolve()
+    })
     expect(screen.getByRole('button', { name: /copied!/i })).toBeInTheDocument()
-    vi.advanceTimersByTime(2000)
+    act(() => {
+      vi.advanceTimersByTime(2000)
+    })
     expect(screen.getByRole('button', { name: /copy summary/i })).toBeInTheDocument()
     vi.useRealTimers()
   })
