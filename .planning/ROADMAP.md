@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation** - Project scaffold and tested calculation engine (no UI)
 - [ ] **Phase 2: Input UI** - All input surfaces wired to the calculation engine
-- [ ] **Phase 3: Summary and Copy** - Per-person output display and share/copy feature
+- [x] **Phase 3: Summary and Copy** - Per-person output display and share/copy feature (completed 2026-03-17)
 
 ## Phase Details
 
@@ -78,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/2 | Not started | - |
 | 2. Input UI | 1/6 | In Progress|  |
-| 3. Summary and Copy | 1/3 | In Progress|  |
+| 3. Summary and Copy | 3/3 | Complete   | 2026-03-17 |
