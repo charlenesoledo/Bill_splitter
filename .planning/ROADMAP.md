@@ -62,7 +62,12 @@ Plans:
   1. User sees a clear per-person total for every person on the bill (e.g., "Sarah owes $34.50")
   2. All displayed per-person totals sum to the full bill total — no cent is lost or doubled
   3. User can copy the full bill summary as plain text for sharing via any messaging app
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Build and test SummarySection.tsx (TDD: write failing tests, implement to GREEN) — SUMM-01, SUMM-02
+- [ ] 03-02-PLAN.md — Wire SummarySection into App.tsx (remove void result placeholder, pass result prop)
+- [ ] 03-03-PLAN.md — Human verification checkpoint: Summary section on desktop and mobile
 
 ## Progress
 
@@ -73,4 +78,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 0/2 | Not started | - |
 | 2. Input UI | 1/6 | In Progress|  |
-| 3. Summary and Copy | 0/TBD | Not started | - |
+| 3. Summary and Copy | 0/3 | Not started | - |
