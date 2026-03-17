@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A web app for splitting restaurant bills fairly among friends. Users add people, assign items (including shared ones like appetizers), choose tip and tax options, and get a clear per-person total at the end. Built for the end-of-dinner moment when everyone wants to know what they owe.
+A web app for splitting restaurant bills fairly among friends. Users add people, assign items (including shared ones like appetizers), choose tip and tax options, and get a clear per-person total. Built for the end-of-dinner moment when everyone wants to know what they owe. Shipped as a pure frontend React app with a tested calculation engine at its core.
 
 ## Core Value
 
@@ -12,33 +12,40 @@ Every person at the table gets an accurate, fair total — accounting for what t
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Add people to the bill by name — v1.0
+- ✓ Add items with prices and assign them to one person or mark as shared — v1.0
+- ✓ Shared items split equally among all people — v1.0
+- ✓ Choose tip percentage (15%, 18%, 20%) — v1.0
+- ✓ Choose how tip is split: equal OR proportional to each person's subtotal — v1.0
+- ✓ Enter tax as dollar amount — v1.0
+- ✓ Choose how tax is split: equal OR proportional — v1.0
+- ✓ Final summary showing each person's total ("Sarah owes $34.50") with correct rounding — v1.0
+- ✓ Copy the bill summary as plain text — v1.0
 
 ### Active
 
-- [ ] Add people to the bill by name
-- [ ] Add items with prices and assign them to one person or mark as shared
-- [ ] Shared items split equally among all people
-- [ ] Choose tip percentage (15%, 18%, 20%, or custom)
-- [ ] Choose how tip is split: equal across everyone OR proportional to what each person ordered
-- [ ] Enter tax as amount or percentage
-- [ ] Choose how tax is split: equal OR proportional
-- [ ] Final summary showing each person's total ("Sarah owes $34.50")
-- [ ] Correct rounding so totals add up to the bill total
+- [ ] Custom tip percentage input (v2)
+- [ ] Remove a person from the bill (v2)
+- [ ] Remove an item from the bill (v2)
+- [ ] Enter item quantity (v2)
+- [ ] Enter tax as a percentage (v2)
+- [ ] Rounding note shown ("Alice absorbs the extra $0.01") (v2)
 
 ### Out of Scope
 
-- Receipt photo / OCR — complexity, v2
-- Venmo / payment links — not core to the math problem
-- Save and share splits — no backend needed for v1
-- History of past splits — no persistence in v1
+- Receipt photo / OCR — high complexity, requires backend or third-party dependency
+- Venmo / payment links — not core to the calculation problem
+- Save and share splits — no backend in v1; ephemeral session sufficient
+- Bill history — no persistence needed
+- User accounts / auth — adds friction, out of scope
+- Partial sharing by subset of people — UI complexity spike, defer to v2+
 
 ## Context
 
-- Pure frontend app, no backend required
-- Users are at a restaurant, likely on mobile
-- The math is the product — rounding and shared-item logic must be correct
-- Edge cases: one person, everyone shares everything, $0 items
+Shipped v1.0 with ~1,645 LOC TypeScript.
+Tech stack: React 19, Vite 6, TypeScript 5, Tailwind CSS v4, Vitest, shadcn/ui.
+62 tests passing across 7 files. Human-verified on desktop and mobile.
+Known tech debt: no 02-VERIFICATION.md (Phase 2); TaxSection.tsx latent prop drift (TAX-01).
 
 ## Constraints
 
@@ -50,8 +57,17 @@ Every person at the table gets an accurate, fair total — accounting for what t
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Frontend-only | No backend complexity needed for bill splitting math | — Pending |
-| Per-person totals as primary output | User's stated goal — "Sarah owes $34.50" | — Pending |
+| Frontend-only | No backend complexity needed for bill splitting math | ✓ Good — shipped with zero backend friction |
+| Per-person totals as primary output | User's stated goal — "Sarah owes $34.50" | ✓ Good — core use case delivered |
+| Integer-cent arithmetic throughout engine | Eliminates float rounding errors at the source | ✓ Good — rounding invariant holds in all test cases |
+| Largest-remainder algorithm for all splits | Guarantees sum(perPerson) === grandTotal | ✓ Good — no lost cents across all scenarios |
+| grandTotalCents derived from perPerson.reduce() | Rounding invariant by construction, not by assertion | ✓ Good — mathematically correct |
+| NaN guard: zero-weightSum falls back to distributeEqually | Prevents crash when all items are $0 | ✓ Good — edge case handled cleanly |
+| Build engine in isolation before UI (Phase 1 first) | Correctness problems live in engine; solve before UI complexity | ✓ Good — all 12 engine tests green before first React component |
+| useReducer for state (no external library) | Single-screen app doesn't need Redux/Zustand overhead | ✓ Good — minimal and sufficient |
+| Tailwind CSS v4 CSS-first config | Bet on v4 tooling; no tailwind.config.js needed | ✓ Good — worked cleanly |
+| Per-file jsdom override in Vitest | Preserve Phase 1 Node environment; only UI tests use jsdom | ✓ Good — avoids global config side effects |
+| parseDollarsToCents replaces comma before stripping non-numeric | iOS decimal comma (12,99) handled correctly | ✓ Good — mobile input works correctly |
 
 ---
-*Last updated: 2026-03-16 after initialization*
+*Last updated: 2026-03-17 after v1.0 milestone*
