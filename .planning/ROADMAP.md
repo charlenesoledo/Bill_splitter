@@ -52,7 +52,12 @@ Plans:
   2. User can remove a person from the bill and that person no longer appears in the summary
   3. When a person is removed, any items assigned to them are reassigned to shared — they remain visible in the items list and are included in the total
   4. After removing a person or item, all remaining per-person totals are still correct and sum to the grand total
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Wave 0: Add failing tests for REMOVE_ITEM and REMOVE_PERSON (ITEM-04, PEOP-02)
+- [ ] 05-02-PLAN.md — Extend BillAction union and billReducer with REMOVE_ITEM + REMOVE_PERSON cases
+- [ ] 05-03-PLAN.md — Add remove buttons to PeopleSection and ItemsSection with human verify checkpoint
 
 ### Phase 6: Flexible Tip Input
 **Goal**: Users can enter any tip percentage, not just the three presets, to match what is printed on their receipt
@@ -83,6 +88,6 @@ Plans:
 | 2. Input UI | v1.0 | 6/6 | Complete | 2026-03-17 |
 | 3. Summary and Copy | v1.0 | 3/3 | Complete | 2026-03-17 |
 | 4. Baseline Fixes and Engine Extension | 1/2 | In Progress|  | - |
-| 5. Remove Capabilities | v2.0 | 0/? | Not started | - |
+| 5. Remove Capabilities | v2.0 | 0/3 | Not started | - |
 | 6. Flexible Tip Input | v2.0 | 0/? | Not started | - |
 | 7. Tax as Percentage Mode | v2.0 | 0/? | Not started | - |
