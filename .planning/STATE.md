@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
 status: planning
-stopped_at: Phase 4 context gathered
-last_updated: "2026-03-21T05:12:46.001Z"
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-21T05:51:02.212Z"
 last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 2
+  completed_plans: 1
   percent: 30
 ---
 
@@ -56,6 +56,7 @@ Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shi
 - Trend: Stable
 
 *Updated after each plan completion*
+| Phase 04-baseline-fixes-and-engine-extension P01 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,8 @@ Recent decisions affecting current work:
 - [v2.0 research]: Blur-dispatch pattern for custom tip % — prevents mid-type input snapback; mirrors existing TaxSection approach.
 - [v2.0 research]: Tax percentage converted to integer cents using `Math.round(taxPercent * subtotalCents / 100)` before distribution — preserves integer-cent contract.
 - [Phase 03-summary-and-copy]: Phase 03 fully approved by human verification — no issues found.
+- [Phase 04-01]: Only zero-reset sync in TaxSection — useEffect guards on taxCents===0 only to prevent mid-session input snapback
+- [Phase 04-01]: useState lazy initializer for prop-derived initial display state — avoids extra effect cycle on first render
 
 ### Pending Todos
 
@@ -81,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-21T05:12:45.994Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-baseline-fixes-and-engine-extension/04-CONTEXT.md
+Last session: 2026-03-21T05:51:02.210Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

@@ -18,7 +18,7 @@ Requirements for milestone v2.0 Edit & Flexibility. Each maps to roadmap phases.
 
 ### Tax
 
-- [ ] **INT-01**: Tax amount entered by user correctly propagates to all person totals (resolves TaxSection prop drift)
+- [x] **INT-01**: Tax amount entered by user correctly propagates to all person totals (resolves TaxSection prop drift)
 - [ ] **TAX-03**: User can enter tax as a percentage of the bill total instead of a dollar amount
 
 ### Summary
@@ -65,7 +65,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INT-01 | Phase 4 | Pending |
+| INT-01 | Phase 4 | Complete |
 | SUMM-03 | Phase 4 | Pending |
 | ITEM-04 | Phase 5 | Pending |
 | PEOP-02 | Phase 5 | Pending |
