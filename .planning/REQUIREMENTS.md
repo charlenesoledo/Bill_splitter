@@ -9,8 +9,8 @@ Requirements for milestone v2.0 Edit & Flexibility. Each maps to roadmap phases.
 
 ### Edit Capabilities
 
-- [ ] **PEOP-02**: User can remove a person from the bill (orphaned items reassign to 'shared')
-- [ ] **ITEM-04**: User can remove an item from the bill
+- [x] **PEOP-02**: User can remove a person from the bill (orphaned items reassign to 'shared')
+- [x] **ITEM-04**: User can remove an item from the bill
 
 ### Tip
 
@@ -67,8 +67,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | INT-01 | Phase 4 | Complete |
 | SUMM-03 | Phase 4 | Pending |
-| ITEM-04 | Phase 5 | Pending |
-| PEOP-02 | Phase 5 | Pending |
+| ITEM-04 | Phase 5 | Complete |
+| PEOP-02 | Phase 5 | Complete |
 | TIP-04 | Phase 6 | Pending |
 | TAX-03 | Phase 7 | Pending |
 
