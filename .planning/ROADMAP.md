@@ -37,7 +37,11 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
   1. User enters a tax dollar amount and the correct value flows through to every person's total (TAX-01 no longer discards the prop)
   2. User sees a rounding note in the summary when one person absorbs an extra cent (e.g., "Alice absorbs the extra $0.01")
   3. The rounding note is produced by the engine at distribution time — SummarySection renders it verbatim, not re-derived
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Fix TAX-01 prop drift in TaxSection (INT-01)
+- [ ] 04-02-PLAN.md — Add roundingNote to engine and render in SummarySection (SUMM-03)
 
 ### Phase 5: Remove Capabilities
 **Goal**: Users can correct input mistakes by removing a person or item without restarting the whole bill
@@ -78,7 +82,7 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
 | 1. Foundation | v1.0 | 2/2 | Complete | 2026-03-17 |
 | 2. Input UI | v1.0 | 6/6 | Complete | 2026-03-17 |
 | 3. Summary and Copy | v1.0 | 3/3 | Complete | 2026-03-17 |
-| 4. Baseline Fixes and Engine Extension | v2.0 | 0/? | Not started | - |
+| 4. Baseline Fixes and Engine Extension | v2.0 | 0/2 | Not started | - |
 | 5. Remove Capabilities | v2.0 | 0/? | Not started | - |
 | 6. Flexible Tip Input | v2.0 | 0/? | Not started | - |
 | 7. Tax as Percentage Mode | v2.0 | 0/? | Not started | - |
