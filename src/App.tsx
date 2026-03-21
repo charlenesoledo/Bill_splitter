@@ -11,6 +11,8 @@ import SummarySection from '@/components/SummarySection'
 export type BillAction =
   | { type: 'ADD_PERSON'; name: string }
   | { type: 'ADD_ITEM'; item: Omit<BillItem, 'id'> }
+  | { type: 'REMOVE_ITEM'; id: string }
+  | { type: 'REMOVE_PERSON'; id: string }
   | { type: 'SET_TIP_PERCENT'; tipPercent: number }
   | { type: 'SET_TIP_SPLIT_MODE'; mode: TipSplitMode }
   | { type: 'SET_TAX_CENTS'; taxCents: number }
@@ -45,6 +47,20 @@ export function billReducer(state: BillInput, action: BillAction): BillInput {
       return { ...state, taxCents: action.taxCents }
     case 'SET_TAX_SPLIT_MODE':
       return { ...state, taxSplitMode: action.mode }
+    case 'REMOVE_ITEM':
+      return { ...state, items: state.items.filter(item => item.id !== action.id) }
+    case 'REMOVE_PERSON': {
+      const remainingItems = state.items.map(item =>
+        item.assignedTo === action.id
+          ? { ...item, assignedTo: 'shared' as const }
+          : item
+      )
+      return {
+        ...state,
+        people: state.people.filter(p => p.id !== action.id),
+        items: remainingItems,
+      }
+    }
     default:
       return state
   }
