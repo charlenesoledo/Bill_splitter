@@ -37,4 +37,5 @@ export interface BillResult {
   tipTotalCents: number;      // computed tip in integer cents
   taxTotalCents: number;      // tax input (passed through unchanged)
   grandTotalCents: number;    // sum of perPerson[].totalCents — MUST equal billTotalCents + tipTotalCents + taxTotalCents
+  roundingNote: string | null; // null when no remainder cents; engine-constructed at distribution time
 }

@@ -1,6 +1,21 @@
 import type { BillInput, BillResult, PersonTotal } from './types'
 import { distributeEqually, distributeProportionally } from './rounding'
 
+/**
+ * Identify people who received an extra cent during distribution.
+ * shares[i] > floors[i] means index i absorbed a remainder cent.
+ * Returns formatted strings like "Alice +$0.01".
+ */
+function absorberNames(
+  shares: number[],
+  floors: number[],
+  people: { name: string }[]
+): string[] {
+  return people
+    .filter((_, i) => shares[i] > floors[i])
+    .map(p => `${p.name} +$0.01`)
+}
+
 export function calculateBill(input: BillInput): BillResult {
   const { people, items, tipPercent, tipSplitMode, taxCents, taxSplitMode } = input
 
@@ -50,6 +65,39 @@ export function calculateBill(input: BillInput): BillResult {
       ? distributeProportionally(taxCents, subtotalWeights)
       : distributeEqually(taxCents, people.length)
 
+  // ─── Step 4.5: Compute tip absorbers for roundingNote ────────────────────
+  // For equal distribution: every person's floor is Math.floor(tipTotalCents / n)
+  // For proportional: each person's floor is Math.floor((weight / weightSum) * tipTotalCents)
+  const tipFloors =
+    tipSplitMode === 'proportional'
+      ? subtotalWeights.map(w => {
+          const weightSum = subtotalWeights.reduce((a, b) => a + b, 0)
+          return weightSum === 0
+            ? Math.floor(tipTotalCents / people.length)
+            : Math.floor((w / weightSum) * tipTotalCents)
+        })
+      : Array(people.length).fill(Math.floor(tipTotalCents / people.length))
+
+  const tipAbsorbers = absorberNames(tipShares, tipFloors, people)
+
+  // ─── Step 5.5: Compute tax absorbers for roundingNote ────────────────────
+  const taxFloors =
+    taxSplitMode === 'proportional'
+      ? subtotalWeights.map(w => {
+          const weightSum = subtotalWeights.reduce((a, b) => a + b, 0)
+          return weightSum === 0
+            ? Math.floor(taxCents / people.length)
+            : Math.floor((w / weightSum) * taxCents)
+        })
+      : Array(people.length).fill(Math.floor(taxCents / people.length))
+
+  const taxAbsorbers = absorberNames(taxShares, taxFloors, people)
+
+  // Collect all absorber events; if both tip and tax had remainders, both are listed
+  const allAbsorbers = [...tipAbsorbers, ...taxAbsorbers]
+  const roundingNote: string | null =
+    allAbsorbers.length > 0 ? `Rounding: ${allAbsorbers.join(', ')}` : null
+
   // ─── Step 6: Build per-person totals ─────────────────────────────────────
   const perPerson: PersonTotal[] = people.map((person, i) => {
     const subtotalCents = subtotals[person.id]
@@ -76,5 +124,6 @@ export function calculateBill(input: BillInput): BillResult {
     tipTotalCents,
     taxTotalCents: taxCents,
     grandTotalCents,
+    roundingNote,
   }
 }
