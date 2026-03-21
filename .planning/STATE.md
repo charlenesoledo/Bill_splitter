@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
 status: planning
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-21T06:20:27.461Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-21T06:22:40.059Z"
 last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 5
-  completed_plans: 3
+  completed_plans: 4
   percent: 30
 ---
 
@@ -58,6 +58,7 @@ Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shi
 *Updated after each plan completion*
 | Phase 04-baseline-fixes-and-engine-extension P01 | 2 | 2 tasks | 2 files |
 | Phase 05-remove-capabilities P01 | 5 | 3 tasks | 4 files |
+| Phase 05-remove-capabilities P02 | 1 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,8 @@ Recent decisions affecting current work:
 - [Phase 04-01]: useState lazy initializer for prop-derived initial display state — avoids extra effect cycle on first render
 - [Phase 05-01]: Used @ts-expect-error to suppress TypeScript errors on unknown action types — allows test files to parse while still failing RED at runtime
 - [Phase 05-01]: billReducer exported from App.tsx with no new reducer cases — export-only change so tests can import it while still failing RED
+- [Phase 05-02]: REMOVE_PERSON returns people and items in one object spread to prevent intermediate render with dangling person ids causing NaN in proportional split calculations
+- [Phase 05-02]: Used 'shared' as const in orphan remap to satisfy assignedTo: string | 'shared' without type widening
 
 ### Pending Todos
 
@@ -87,6 +90,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-21T06:20:27.459Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-21T06:22:40.057Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
