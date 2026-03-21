@@ -10,6 +10,11 @@ const people: Person[] = [
   { id: 'p2', name: 'Bob' },
 ]
 
+const sampleItems: BillItem[] = [
+  { id: 'i1', name: 'Pizza', priceCents: 1200, assignedTo: 'p1' },
+  { id: 'i2', name: 'Salad', priceCents: 900, assignedTo: 'shared' },
+]
+
 describe('ItemsSection (ITEM-01)', () => {
   it('renders the section heading "Items"', () => {
     const dispatch = vi.fn()
@@ -87,5 +92,28 @@ describe('ItemsSection (ITEM-03 — shared)', () => {
     const dispatch = vi.fn()
     render(<ItemsSection people={[]} items={[]} dispatch={dispatch} />)
     expect(screen.getByRole('button', { name: /add item/i })).toBeDisabled()
+  })
+})
+
+describe('ItemsSection (ITEM-04 — remove item)', () => {
+  it('renders a remove button for each item in the list', () => {
+    const dispatch = vi.fn()
+    render(<ItemsSection people={people} items={sampleItems} dispatch={dispatch} />)
+    expect(screen.getByRole('button', { name: /remove pizza/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /remove salad/i })).toBeInTheDocument()
+  })
+
+  it('dispatches REMOVE_ITEM with correct id when remove button clicked', async () => {
+    const dispatch = vi.fn()
+    render(<ItemsSection people={people} items={sampleItems} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('button', { name: /remove pizza/i }))
+    expect(dispatch).toHaveBeenCalledWith({ type: 'REMOVE_ITEM', id: 'i1' })
+  })
+
+  it('does not dispatch ADD_ITEM when remove button clicked (type="button" prevents form submit)', async () => {
+    const dispatch = vi.fn()
+    render(<ItemsSection people={people} items={sampleItems} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('button', { name: /remove pizza/i }))
+    expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'ADD_ITEM' }))
   })
 })
