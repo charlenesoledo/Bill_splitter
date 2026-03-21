@@ -53,3 +53,32 @@ describe('PeopleSection (PEOP-01)', () => {
     expect(screen.getByText('Bob')).toBeInTheDocument()
   })
 })
+
+describe('PeopleSection (PEOP-02 — remove person)', () => {
+  it('renders a remove button for each person badge', () => {
+    const dispatch = vi.fn()
+    const people: Person[] = [
+      { id: 'p1', name: 'Alice' },
+      { id: 'p2', name: 'Bob' },
+    ]
+    render(<PeopleSection people={people} dispatch={dispatch} />)
+    expect(screen.getByRole('button', { name: /remove alice/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /remove bob/i })).toBeInTheDocument()
+  })
+
+  it('dispatches REMOVE_PERSON with correct id when remove button clicked', async () => {
+    const dispatch = vi.fn()
+    const people: Person[] = [{ id: 'p1', name: 'Alice' }]
+    render(<PeopleSection people={people} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('button', { name: /remove alice/i }))
+    expect(dispatch).toHaveBeenCalledWith({ type: 'REMOVE_PERSON', id: 'p1' })
+  })
+
+  it('does not dispatch ADD_PERSON when remove button clicked', async () => {
+    const dispatch = vi.fn()
+    const people: Person[] = [{ id: 'p1', name: 'Alice' }]
+    render(<PeopleSection people={people} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('button', { name: /remove alice/i }))
+    expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'ADD_PERSON' }))
+  })
+})
