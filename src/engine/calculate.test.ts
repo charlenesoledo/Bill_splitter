@@ -247,3 +247,90 @@ describe('calculateBill — edge cases (SC-5)', () => {
     expect(sum).toBe(result.grandTotalCents)
   })
 })
+
+// ─── SUMM-03: roundingNote ────────────────────────────────────────────────────
+
+describe('calculateBill — roundingNote (SUMM-03)', () => {
+  it('returns roundingNote: null when tip divides evenly (2 people, 100 cent tip)', () => {
+    const result = calculateBill(makeInput({
+      people: [
+        { id: 'a', name: 'Alice' },
+        { id: 'b', name: 'Bob' },
+      ],
+      items: [
+        { id: '1', name: 'Item', priceCents: 1000, assignedTo: 'a' },
+      ],
+      tipPercent: 0,
+      tipSplitMode: 'equal',
+      taxCents: 100,
+      taxSplitMode: 'equal',
+    }))
+    // 100 cents split 2 ways = 50 each, no remainder
+    expect(result.roundingNote).toBeNull()
+  })
+
+  it('returns roundingNote naming Alice when equal tip has 1-cent remainder (2 people, 101 cent tip)', () => {
+    // 101 cents split equally among 2 people: Alice gets 51, Bob gets 50
+    // tipTotalCents = Math.round(2000 * X / 100) — use taxCents directly
+    const result = calculateBill(makeInput({
+      people: [
+        { id: 'a', name: 'Alice' },
+        { id: 'b', name: 'Bob' },
+      ],
+      items: [
+        { id: '1', name: 'Item', priceCents: 1000, assignedTo: 'a' },
+      ],
+      tipPercent: 0,
+      tipSplitMode: 'equal',
+      taxCents: 101,
+      taxSplitMode: 'equal',
+    }))
+    // 101 cents equal split: floor=50, remainder=1, index 0 (Alice) absorbs
+    expect(result.roundingNote).toBe('Rounding: Alice +$0.01')
+  })
+
+  it('returns roundingNote: null when no tip and no tax', () => {
+    const result = calculateBill(makeInput({
+      people: [
+        { id: 'a', name: 'Alice' },
+        { id: 'b', name: 'Bob' },
+      ],
+      items: [
+        { id: '1', name: 'Item', priceCents: 1000, assignedTo: 'a' },
+      ],
+    }))
+    expect(result.roundingNote).toBeNull()
+  })
+
+  it('does NOT generate roundingNote from shared-item distribution (only tip/tax)', () => {
+    // $1.00 item shared among 3 people: 34/33/33 — a remainder exists in item distribution
+    // but roundingNote must be null because tip=0, tax=0
+    const result = calculateBill(makeInput({
+      people: [
+        { id: 'a', name: 'Alice' },
+        { id: 'b', name: 'Bob' },
+        { id: 'c', name: 'Carol' },
+      ],
+      items: [{ id: '1', name: 'App', priceCents: 100, assignedTo: 'shared' }],
+      tipPercent: 0,
+      taxCents: 0,
+    }))
+    // Item split produces rounding but roundingNote only covers tip/tax distributions
+    expect(result.roundingNote).toBeNull()
+  })
+
+  it('returns roundingNote naming first absorber when equal tax has 1-cent remainder (3 people, 100 cent tax)', () => {
+    // 100 cents among 3: floor=33, remainder=1, index 0 (Alice) absorbs
+    const result = calculateBill(makeInput({
+      people: [
+        { id: 'a', name: 'Alice' },
+        { id: 'b', name: 'Bob' },
+        { id: 'c', name: 'Carol' },
+      ],
+      items: [{ id: '1', name: 'Item', priceCents: 1000, assignedTo: 'a' }],
+      taxCents: 100,
+      taxSplitMode: 'equal',
+    }))
+    expect(result.roundingNote).toBe('Rounding: Alice +$0.01')
+  })
+})

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import SummarySection from '@/components/SummarySection'
@@ -14,6 +14,7 @@ const sampleResult: BillResult = {
   tipTotalCents: 800,
   taxTotalCents: 350,
   grandTotalCents: 6250,
+  roundingNote: null,
 }
 
 const zeroPersonResult: BillResult = {
@@ -24,6 +25,7 @@ const zeroPersonResult: BillResult = {
   tipTotalCents: 0,
   taxTotalCents: 0,
   grandTotalCents: 0,
+  roundingNote: null,
 }
 
 // Define clipboard mock at module scope so it's accessible across tests
@@ -36,6 +38,11 @@ Object.defineProperty(navigator, 'clipboard', {
 
 beforeEach(() => {
   writeTextMock.mockClear()
+  Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: writeTextMock },
+    writable: true,
+    configurable: true,
+  })
 })
 
 describe('SummarySection (SUMM-01 — per-person totals)', () => {
@@ -95,6 +102,10 @@ describe('SummarySection (SUMM-01 — per-person totals)', () => {
 })
 
 describe('SummarySection (SUMM-02 — clipboard copy)', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('Copy button is disabled when result is null', () => {
     render(<SummarySection result={null} />)
     expect(screen.getByRole('button', { name: /copy summary/i })).toBeDisabled()
@@ -134,5 +145,37 @@ describe('SummarySection (SUMM-02 — clipboard copy)', () => {
     })
     expect(screen.getByRole('button', { name: /copy summary/i })).toBeInTheDocument()
     vi.useRealTimers()
+  })
+})
+
+describe('SummarySection (SUMM-03 — rounding note)', () => {
+  it('renders rounding note text below grand total when roundingNote is non-null', () => {
+    const resultWithNote: BillResult = {
+      ...sampleResult,
+      roundingNote: 'Rounding: Alice +$0.01',
+    }
+    render(<SummarySection result={resultWithNote} />)
+    expect(screen.getByText('Rounding: Alice +$0.01')).toBeInTheDocument()
+  })
+
+  it('renders nothing for rounding when roundingNote is null', () => {
+    render(<SummarySection result={sampleResult} />)
+    // roundingNote is null on sampleResult — no "Rounding:" text should appear
+    expect(screen.queryByText(/^Rounding:/)).not.toBeInTheDocument()
+  })
+
+  it('clipboard copy includes rounding note as final line when roundingNote is non-null', async () => {
+    const resultWithNote: BillResult = {
+      ...sampleResult,
+      roundingNote: 'Rounding: Sarah +$0.01',
+    }
+    render(<SummarySection result={resultWithNote} />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /copy summary/i }))
+      await Promise.resolve()
+    })
+    expect(writeTextMock).toHaveBeenCalledWith(
+      'Bill split:\nSarah: $34.50\nMarcus: $28.00\nTotal: $62.50\nRounding: Sarah +$0.01'
+    )
   })
 })
