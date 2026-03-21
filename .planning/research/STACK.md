@@ -1,54 +1,69 @@
-# Stack Research: Expense Splitter
+# Stack Research
 
-**Domain:** Frontend-only bill splitting web app
-**Researched:** 2026-03-16
-**Confidence:** HIGH for versions confirmed from official docs; MEDIUM for supporting libraries
-
----
+**Domain:** Bill-splitting web app — v2.0 editing & flexible inputs
+**Researched:** 2026-03-21
+**Confidence:** HIGH
 
 ## Recommended Stack
 
-### Core Framework
-- **React 19.2.1** (current stable, react.dev confirmed)
-- **Vite 6.x** — standard build tool for React in 2025, fast HMR, zero config
-- **TypeScript 5.x** — type safety for the calculation engine is worth it
+### Core Technologies
 
-### Styling
-- **Tailwind CSS v4.2** (current stable, tailwindcss.com confirmed)
-  - Breaking changes from v3: use `@tailwindcss/vite` plugin, CSS-first config
-  - No `tailwind.config.js` — single `@import "tailwindcss"` in CSS
-  - Tailwind v4 + Vite is the official integration path
+| Technology | Version | Purpose | Why Recommended |
+|------------|---------|---------|-----------------|
+| React | 19 (existing) | UI framework | Already installed — no change |
+| TypeScript | 5 (existing) | Type safety | Already installed — no change |
+| Vite | 6 (existing) | Build tool | Already installed — no change |
+| Tailwind CSS | v4 (existing) | Styling | Already installed — no change |
+| Vitest | (existing) | Testing | Already installed — no change |
+| shadcn/ui | (existing) | UI components | Already installed — no change |
 
-### State Management
-- **React built-ins only** (`useState` / `useReducer`)
-  - No external state library needed — v1 scope is a single screen
-  - React 19 `useActionState` reduces need for third-party solutions
+### Supporting Libraries
 
-### Testing
-- **Vitest 3.x** — native Vite integration, fast
-- **@testing-library/react 16.x** — component testing
+| Library | Version | Purpose | When to Use |
+|---------|---------|---------|-------------|
+| lucide-react | ^0.577.0 (already installed) | Remove (X) icons for person/item deletion | Use existing install — no new package needed |
 
-### What NOT to Use
+### Development Tools
 
-| Library | Reason to Avoid |
-|---------|----------------|
-| Redux / Zustand | Overkill for single-screen app with no async |
-| React Router | No routes needed — single calculation screen |
-| decimal.js / big.js | Unnecessary — integer-cent arithmetic in a utility module handles precision |
-| Any backend / DB | Explicit project constraint — frontend only |
-| next.js | SSR overhead not needed; Vite is simpler |
+| Tool | Purpose | Notes |
+|------|---------|-------|
+| Vitest + jsdom | Component testing | Per-file jsdom override pattern already established |
 
-## Critical Note: Currency Arithmetic
-
-Do NOT use JavaScript floating point for money. `0.1 + 0.2 !== 0.3` in JS.
-
-**Solution:** Store all amounts as integer cents internally. Convert to/from display only at input/output boundaries. Use the largest-remainder method for proportional rounding to ensure totals sum correctly.
-
-## Bootstrapping
+## Installation
 
 ```bash
-npm create vite@latest expense-splitter -- --template react-ts
-cd expense-splitter
-npm install
-npm install -D tailwindcss @tailwindcss/vite
+# No new packages required for v2.0
+# All dependencies are already installed
 ```
+
+## Alternatives Considered
+
+| Recommended | Alternative | When to Use Alternative |
+|-------------|-------------|-------------------------|
+| lucide-react X icon (already installed) | Custom SVG | Never — lucide-react is already a dependency |
+| Existing useReducer | Zustand/Redux | Not needed — single-screen app, useReducer is sufficient |
+
+## What NOT to Use
+
+| Avoid | Why | Use Instead |
+|-------|-----|-------------|
+| New state library (Zustand, Redux) | Overkill for single-screen app | useReducer (already in use) |
+| External validation library | No schema validation needed — just numeric inputs | Inline parseDollarsToCents pattern already established |
+| Float arithmetic for tax % | Will break rounding invariant | Integer-cent arithmetic: Math.round(taxPercent * grandTotal / 100) |
+
+## Key Finding
+
+**Zero new dependencies.** Every v2.0 feature is implementable within the current stack:
+- Remove buttons: lucide-react X icon (already installed, unused)
+- Tax mode toggle: shadcn ToggleGroup (already installed, pattern established for tip modes)
+- Custom tip input: existing Input component + parseDollarsToCents pattern
+- Rounding note: additive field on engine output type
+- TAX-01 fix: code-only — sync taxCents prop into TaxSection local display state
+
+## Sources
+
+- Direct codebase inspection (package.json, engine files, TaxSection.tsx)
+
+---
+*Stack research for: Expense Splitter v2.0 — Edit & Flexibility*
+*Researched: 2026-03-21*

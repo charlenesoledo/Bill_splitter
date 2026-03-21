@@ -1,91 +1,129 @@
-# Architecture Research: Expense Splitter
+# Architecture Research
 
-**Domain:** Frontend-only bill splitting web app
-**Researched:** 2026-03-16
-**Confidence:** HIGH — well-established patterns for calculation-heavy frontend apps
+**Domain:** Bill-splitting web app — v2.0 editing & flexible inputs
+**Researched:** 2026-03-21
+**Confidence:** HIGH — all findings from direct source inspection
 
----
+## Integration Points
 
-## Architecture Pattern
+### New vs Modified
 
-**Centralized state store driving a pure calculation engine, with unidirectional data flow.**
+| File | Change Type | What Changes |
+|------|-------------|--------------|
+| `src/types.ts` | Modified | Add `taxMode`, `taxPercent` to `BillInput`; add `roundingNote` to `BillResult` |
+| `src/calculate.ts` | Modified | Compute `roundingNote`; handle tax-as-percent conversion |
+| `src/App.tsx` | Modified | New reducer actions; pass `billTotalCents` to TaxSection |
+| `src/components/TaxSection.tsx` | Modified | Fix TAX-01 (sync taxCents prop); add tax-% mode toggle + input |
+| `src/components/TipSection.tsx` | Modified | Add custom tip % text input alongside preset buttons |
+| `src/components/PeopleSection.tsx` | Modified | Add remove button per person |
+| `src/components/ItemsSection.tsx` | Modified | Add remove button per item |
+| `src/components/SummarySection.tsx` | Modified | Render rounding note if non-null |
 
-```
-User Action → State Store → Calculation Engine (pure) → Summary View
-```
+**No new files needed.** All v2.0 features integrate into existing files.
 
-No cycles. No side effects in the calculation layer.
+## State Shape Changes
 
-## Major Components
-
-### 1. People Manager
-- Manages `people[]` in state
-- Add / remove people by name
-- No dependencies on other components
-
-### 2. Items Manager
-- Manages `items[]` in state
-- Reads `people[]` for assignment UI
-- Each item: `{ id, name, priceCents, assignedTo: personId | 'shared' }`
-
-### 3. Settings Panel
-- Manages `tipConfig` and `taxConfig` in state
-- Tip: percentage (preset or custom) + split mode (equal | proportional)
-- Tax: amount or percentage + split mode (equal | proportional)
-
-### 4. Calculation Engine (CRITICAL)
-- **Pure function:** `calculate(state) => results`
-- No side effects, no UI dependency, no state mutation
-- Inputs: people, items, tipConfig, taxConfig
-- Outputs: per-person breakdown + totals
-- Must be independently testable before any UI is built
-- Handles: shared item splitting, proportional tip/tax, rounding (largest-remainder method)
-
-### 5. Summary View
-- Renders only from Calculation Engine output
-- Never reads raw state directly
-- Displays per-person totals: "Sarah owes $34.50"
-
-## Data Model
+### BillInput (types.ts)
 
 ```typescript
-interface State {
-  people: Person[]           // { id, name }
-  items: Item[]              // { id, name, priceCents, assignedTo: string | 'shared' }
-  tipConfig: TipConfig       // { mode: 'percent' | 'amount', value: number, split: 'equal' | 'proportional' }
-  taxConfig: TaxConfig       // { mode: 'percent' | 'amount', value: number, split: 'equal' | 'proportional' }
-}
+// Current
+type BillInput = {
+  people: Person[];
+  items: Item[];
+  tipPercent: number;
+  tipMode: 'equal' | 'proportional';
+  taxCents: number;
+  taxMode: 'equal' | 'proportional';
+};
 
-interface CalculationResult {
-  perPerson: {
-    personId: string
-    name: string
-    itemsCents: number
-    tipCents: number
-    taxCents: number
-    totalCents: number
-  }[]
-  grandTotalCents: number
-  roundingNote?: string      // "Alice absorbs the extra $0.01"
-}
+// v2.0 additions
+type BillInput = {
+  people: Person[];
+  items: Item[];
+  tipPercent: number;
+  tipMode: 'equal' | 'proportional';
+  taxCents: number;
+  taxInputMode: 'cents' | 'percent';  // NEW — which input is active
+  taxPercent: number;                  // NEW — raw percentage value
+  taxMode: 'equal' | 'proportional';
+};
 ```
 
-## Build Order (dependencies flow down)
+### BillResult (types.ts)
 
-1. **Data types / interfaces** — define shapes before writing logic
-2. **Calculation Engine** — pure function, test in isolation with no UI
-3. **State Store** — wire up `useReducer` with actions
-4. **People Manager** — no dependencies except state
-5. **Items Manager** — depends on people list for assignment
-6. **Settings Panel** — depends on nothing except state
-7. **Summary View** — depends on Calculation Engine output
+```typescript
+// v2.0 addition
+type BillResult = {
+  perPerson: { personId: string; totalCents: number }[];
+  grandTotalCents: number;
+  roundingNote: string | null;  // NEW — e.g. "Alice absorbs the extra $0.01"
+};
+```
 
-## Key Architectural Decisions
+### New Reducer Actions
 
-| Decision | Rationale |
-|----------|-----------|
-| Pure calculation engine | Testable in isolation; logic bugs caught before UI complicates debugging |
-| Integer cents throughout | Eliminates floating-point rounding errors |
-| Largest-remainder rounding | Ensures per-person totals sum exactly to grand total |
-| No routing | Single-screen app; no URL state needed |
-| No external state library | `useReducer` sufficient; avoids boilerplate for this scope |
+```typescript
+{ type: 'REMOVE_PERSON'; personId: string }
+{ type: 'REMOVE_ITEM'; itemId: string }
+{ type: 'SET_TAX_INPUT_MODE'; mode: 'cents' | 'percent' }
+{ type: 'SET_TAX_PERCENT'; percent: number }
+```
+
+## Data Flow Changes
+
+### Tax as Percentage
+
+```
+User types "8.5" → TaxSection local display state (blur-only dispatch)
+  → on blur: dispatch SET_TAX_PERCENT(8.5)
+  → App state: taxPercent = 8.5, taxInputMode = 'percent'
+  → calculate.ts: taxCents = Math.round(taxPercent * subtotalCents / 100)
+  → engine runs with resolved taxCents (unchanged contract)
+```
+
+App.tsx must pass `billTotalCents` (from last result) to TaxSection for the % → cents conversion.
+
+### Remove Person (critical: orphan handling)
+
+```
+User clicks X on "Sarah"
+  → dispatch REMOVE_PERSON('sarah-id')
+  → reducer atomically:
+      people: state.people.filter(p => p.id !== personId)
+      items: state.items.map(item =>
+        item.assignedTo === personId
+          ? { ...item, assignedTo: 'shared' }  // reassign to shared
+          : item
+      )
+```
+
+Orphaned items become shared — they remain visible in the UI, don't silently vanish.
+
+### Rounding Note
+
+```
+calculate.ts: after distributing remainders via largest-remainder algorithm
+  → track which person(s) received extra cent(s)
+  → if any remainder was distributed:
+      roundingNote = `${absorberName} absorbs the extra $0.01`
+  → else: roundingNote = null
+SummarySection: renders <p>{result.roundingNote}</p> if non-null
+```
+
+## Suggested Build Order
+
+1. **Fix TAX-01** — sync `taxCents` prop into TaxSection local display state; rename `_taxCents` to `taxCents`. Isolated fix, cleans the baseline before adding more tax complexity.
+2. **Engine: rounding note** — add `roundingNote` to `BillResult`, populate in calculate.ts. Engine-only, no UI dependency.
+3. **SummarySection: render rounding note** — depends on Step 2.
+4. **Remove Item** — simpler remove (no cascade concern). Establishes the remove-button pattern.
+5. **Remove Person** — adds orphan item reassignment on top of established pattern. Build after Remove Item.
+6. **Custom Tip %** — UI-only (tipPercent already typed as number). Independent of other features.
+7. **Tax as %** — most UI complexity. Needs clean TaxSection from Step 1.
+
+## Sources
+
+- Direct inspection: `src/types.ts`, `src/calculate.ts`, `src/rounding.ts`, `src/App.tsx`, all section components
+
+---
+*Architecture research for: Expense Splitter v2.0 — Edit & Flexibility*
+*Researched: 2026-03-21*

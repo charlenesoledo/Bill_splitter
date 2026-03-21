@@ -1,85 +1,101 @@
-# Domain Pitfalls: Expense Splitter
+# Pitfalls Research
 
-**Domain:** Bill splitting / restaurant expense calculator (frontend-only)
-**Researched:** 2026-03-16
-**Confidence:** HIGH for math/rounding pitfalls; MEDIUM for UX/mobile pitfalls
-
----
+**Domain:** Bill-splitting web app — v2.0 editing & flexible inputs
+**Researched:** 2026-03-21
+**Confidence:** HIGH — all findings grounded in actual v1.0 source code
 
 ## Critical Pitfalls
 
-### Pitfall 1: Floating-Point Arithmetic Producing Incorrect Totals
-`0.1 + 0.2 === 0.30000000000000004` in JavaScript. Running tip × personSubtotal / billTotal in a loop accumulates error. Per-person totals won't sum to the bill total.
+### 1. Remove Person Leaves Orphaned Items (HIGHEST RISK)
 
-**Prevention:** Work in integer cents throughout all calculations. Only convert to dollars at display time.
-**Phase:** Calculation engine (Phase 1) — changing numeric representation later is a painful refactor.
+**The trap:** `calculateBill` silently skips items where `assignedTo` is no longer in `state.people`. The item stays visible in the UI, contributes $0 to the total, and the bill is quietly wrong.
 
-### Pitfall 2: Rounding Distribution That Doesn't Sum to Bill Total
-Dividing 1000 cents / 3 people = 333.33... Rounding each independently to 333 loses 1 cent. The sum is 999, not 1000.
+**Root cause:** `calculate.ts` line ~34: `if (subtotals[item.assignedTo] !== undefined)` — a missing person ID results in the item being skipped without error.
 
-**Prevention:** Use the largest remainder method — compute exact shares, truncate to cents, distribute remaining cents to people with the largest fractional remainders. Add an invariant assertion: `sum(perPersonTotals) === billTotal + tip + tax`.
-**Phase:** Calculation engine (Phase 1).
+**Prevention:** The `REMOVE_PERSON` reducer case must atomically handle `state.items`:
+```typescript
+items: state.items.map(item =>
+  item.assignedTo === personId
+    ? { ...item, assignedTo: 'shared' }
+    : item
+)
+```
+Reassign to shared rather than delete — items remain auditable in the UI.
 
-### Pitfall 3: Shared Item Split Logic That Double-Counts or Excludes
-"Shared" means "split among everyone" — but if shared splits are computed at item-entry time rather than summary time, the person count is stale. Adding/removing a person after items are entered produces wrong shares.
-
-**Prevention:** Always compute shared item splits at summary/output time. "Everyone" = all people currently in the bill at calculation time.
-**Phase:** Data model design (Phase 1, before UI).
-
-### Pitfall 4: Tip and Tax Applied to the Wrong Subtotal Base
-Tip calculated on `subtotal + tax` means users are tipping on the tax. A careful user who checks by hand will get a different number and consider the app broken.
-
-**Prevention:** Define the formula explicitly: tip is always calculated on the pre-tax subtotal (standard US practice). `person_total = person_items + person_tip_share + person_tax_share`. Document and test this formula as an invariant.
-**Phase:** Requirements/design (before Phase 1).
+**Phase:** Must be addressed in the REMOVE_PERSON reducer implementation.
 
 ---
 
-## Moderate Pitfalls
+### 2. TAX-01 Must Ship Before Tax-as-% Is Built
 
-### Pitfall 5: Mobile Number Input UX That Blocks Decimal Entry
-`type="number"` suppresses the decimal point on some iOS locales. Users at a restaurant table in a hurry are stopped cold.
+**The trap:** TaxSection already ignores its `taxCents` prop (aliased as `_taxCents`). Building tax-as-% mode switching on top of this unresolved prop drift would layer a second display-state bug on the first, making both impossible to isolate.
 
-**Prevention:** Use `<input type="text" inputmode="decimal" pattern="[0-9]*\.?[0-9]{0,2}">`. Test on real iOS Safari and Android Chrome — DevTools emulation does not replicate keyboard behavior.
-**Phase:** UI/component layer.
+**Prevention:** Fix TAX-01 first — sync `taxCents` prop into TaxSection's local display state, remove the `_` prefix. Verify the existing dollar-amount flow works correctly before adding percentage mode.
 
-### Pitfall 6: State That Breaks When Items Are Deleted or Edited
-Items referenced by array index break when an earlier item is deleted — all subsequent indices shift. Item assignments become corrupted silently.
-
-**Prevention:** Assign each item a stable UUID at creation (`crypto.randomUUID()`). Store all assignments by item ID, not array position.
-**Phase:** Data model (Phase 1). Retrofitting stable IDs into an array-based model is a painful refactor.
-
-### Pitfall 7: Proportional Split That Silently Divides by Zero
-`personTip = tip * (personSubtotal / billSubtotal)`. If `billSubtotal === 0`, this produces `NaN`, which propagates to every downstream value — the entire summary shows "NaN".
-
-**Prevention:** Guard every division. Fall back to equal split when subtotal is zero. Add a post-calculation check that throws if any per-person total is NaN or Infinity.
-**Phase:** Calculation engine (Phase 1).
-
-### Pitfall 8: Overengineering State for a Single-Session App
-Reaching for Redux/Zustand entangles the calculation logic with UI state, making the math hard to test in isolation.
-
-**Prevention:** Keep the calculation engine as pure functions: `calculateSplit(people, items, tip, tax) → { perPerson: {...} }`. No external store needed for v1.
-**Phase:** Architecture decision (before Phase 1).
+**Phase:** Must be the first change in v2.0.
 
 ---
 
-## Minor Pitfalls
+### 3. Custom Tip % Mid-Type Float Jank
 
-- **Pitfall 9: Negative totals** — Discounts or comps can produce "Sarah owes -$5.00." Clamp to $0 or explain credits explicitly.
-- **Pitfall 10: Colliding person names** — Two people named "Alex" keyed by name merge into one. Key by ID, display by name.
-- **Pitfall 11: Invalid tip/tax inputs** — "20%" instead of "20", or a tip of 200%. Validate and clamp all numeric inputs.
-- **Pitfall 12: Partial reset** — "Start Over" clears items but leaves tip/tax from the previous session. Reset every state field explicitly.
+**The trap:** If the custom tip input dispatches `SET_TIP_PERCENT` on every keystroke, typing "18." dispatches `18` immediately, snapping the input mid-type. Typing "1" then "8" would flash tip=1% before settling on 18%.
+
+**Prevention:** Mirror TaxSection's blur-dispatch pattern — keep display string in local component state, dispatch only on blur. Also:
+- Clamp to [0, 100]
+- NaN fallback to previous valid value (or 0)
+- Don't call `parseDollarsToCents` — parse as float with `parseFloat`
+
+**Phase:** TipSection implementation.
 
 ---
 
-## Phase-Specific Warnings
+### 4. Tax as % — Stale `billTotalCents` in Component
 
-| Phase Topic | Likely Pitfall | Mitigation |
-|---|---|---|
-| Calculation engine | Floating-point drift | Integer cents throughout |
-| Calculation engine | Totals don't sum to bill | Largest remainder; sum invariant assertion |
-| Shared items | Stale person list at entry time | Compute shared splits at summary time |
-| Tip/tax order | Tipping on tax | Document formula; test the order explicitly |
-| Price input components | Mobile keyboard blocks decimals | `inputmode="decimal"`; test on real devices |
-| Item data model | Broken refs after delete | UUID-keyed items from day one |
-| Proportional split | NaN cascade on zero subtotal | Guard all divisions; test empty-bill state |
-| State architecture | Math entangled with UI state | Pure calculation function pattern |
+**The trap:** TaxSection cannot compute `Math.round(taxPercent * billTotalCents / 100)` if it derives `billTotalCents` locally — it would go stale after any item or person change.
+
+**Prevention:** App.tsx passes `billTotalCents` (from last `useMemo` result) to TaxSection as a new prop. TaxSection uses it only on blur for the % → cents conversion.
+
+**Phase:** TaxSection tax-as-% implementation.
+
+---
+
+### 5. Rounding Note Absorber Identity
+
+**The trap:** The engine distributes remainder cents by array index position. If the UI tries to re-derive which person received them (e.g., by re-running distribution logic), it may use a different sort order and name the wrong person.
+
+**Prevention:** The engine returns the absorber identity directly in `BillResult`:
+```typescript
+roundingNote: string | null  // e.g. "Alice absorbs the extra $0.01"
+```
+The engine constructs the note using the person's name at the time of distribution. SummarySection renders it verbatim — no re-derivation.
+
+**Phase:** Engine `BillResult` type change and calculate.ts update.
+
+---
+
+### 6. Integer Arithmetic for Tax Percentage
+
+**The trap:** `taxPercent * billTotalCents / 100` using floats risks sub-cent precision errors that break the rounding invariant.
+
+**Prevention:** `Math.round(taxPercent * billTotalCents / 100)` — one Math.round call resolves to an integer before any further distribution. Never use `taxPercent / 100 * billTotalCents` without rounding.
+
+**Phase:** Engine tax-as-% computation.
+
+## Summary by Risk Level
+
+| Pitfall | Risk | Phase to Address |
+|---------|------|-----------------|
+| Remove-person orphaned items | CRITICAL | REMOVE_PERSON reducer |
+| TAX-01 before tax-as-% | HIGH | First change in v2.0 |
+| Custom tip % mid-type jank | MEDIUM | TipSection implementation |
+| Stale billTotalCents in TaxSection | MEDIUM | TaxSection tax-% implementation |
+| Rounding note absorber identity | MEDIUM | Engine BillResult changes |
+| Integer arithmetic for tax % | LOW | Engine tax-% computation |
+
+## Sources
+
+- Direct inspection: `src/calculate.ts`, `src/rounding.ts`, `src/types.ts`, `src/components/TaxSection.tsx`, `src/components/TipSection.tsx`
+
+---
+*Pitfalls research for: Expense Splitter v2.0 — Edit & Flexibility*
+*Researched: 2026-03-21*

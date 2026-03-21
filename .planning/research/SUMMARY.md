@@ -1,181 +1,167 @@
 # Project Research Summary
 
-**Project:** Expense Splitter
+**Project:** Expense Splitter v2.0 — Edit & Flexibility
 **Domain:** Frontend-only restaurant bill splitting web app
-**Researched:** 2026-03-16
+**Researched:** 2026-03-21
 **Confidence:** HIGH
 
 ## Executive Summary
 
-This is a single-screen, frontend-only bill splitting calculator aimed at the end-of-dinner moment when a group needs to divide a restaurant check. The well-established competitive landscape (Splitwise, Tab, Divvy, Billr) confirms a stable, well-understood feature set. The recommended approach is a lean React + Vite + TypeScript stack with zero external state library, built around a centralized pure calculation engine that drives a summary view via unidirectional data flow. The project scope is explicitly constrained: no backend, no auth, no receipt OCR, no payment integration — this is a calculation tool, not a platform.
+Expense Splitter v2.0 is a targeted feature release that adds editing capabilities and flexible tip/tax inputs to an already-shipped v1.0. Research confirms the entire feature set is implementable within the existing stack — React 19, TypeScript 5, Vite 6, Tailwind v4, shadcn/ui — with zero new dependencies. The architecture is well-understood from direct codebase inspection: all five v2.0 features slot into existing files via incremental modifications to types, reducer actions, and component UI. No new files are required.
 
-The single most important architectural decision is to isolate the calculation engine as a pure function (`calculate(state) => results`) and build it first, before any UI exists. All the hardest correctness problems — floating-point drift, rounding distribution, proportional tip/tax, shared item splits — are calculation engine problems. Getting them right in isolation, with tests, before UI complexity is introduced is the highest-leverage early investment. Everything downstream of the calculation engine is comparatively simple.
+The recommended build approach is strict dependency ordering, not feature-by-feature delivery. TAX-01 (a pre-existing prop drift bug in TaxSection) must ship first, before any further tax complexity is introduced. Rounding note engine changes follow as a pure addition, then the two remove features (item before person, because person has cascade complexity), then custom tip %, and finally tax-as-% mode. This order ensures each change builds on a verified baseline and limits blast radius at every step.
 
-The primary risk is arithmetic correctness. Users check restaurant math by hand. If a per-person total is off by even one cent, or if totals don't sum to the bill, trust collapses. All three mitigation strategies — integer-cent arithmetic, the largest-remainder rounding method, and an invariant assertion that per-person totals sum to grand total — must be in place from day one of the calculation engine. They cannot be retrofitted.
+The single highest-risk area is the REMOVE_PERSON reducer: if orphaned items are not atomically reassigned to 'shared', the calculation engine silently drops them and the bill total is quietly wrong. Every other pitfall is medium or low risk and is mitigated by the blur-dispatch pattern already established in the codebase. The engine's integer-cent arithmetic contract must be maintained throughout — float arithmetic on tax percentage conversion will break the rounding invariant.
 
 ## Key Findings
 
 ### Recommended Stack
 
-The appropriate stack for this scope is deliberately minimal. React 19 with Vite 6 and TypeScript 5 is the standard 2025 setup and requires no justification. Tailwind CSS v4 is the current stable version but has breaking changes from v3: configuration is CSS-first, the plugin is `@tailwindcss/vite`, and there is no `tailwind.config.js`. Vitest 3 and `@testing-library/react` 16 cover unit and component testing without additional tooling.
-
-What to avoid is as important as what to use. No Redux, Zustand, React Router, decimal.js, or any backend dependency. `useReducer` is sufficient for single-screen state. Integer-cent arithmetic in a utility module handles precision; no arbitrary-precision library is needed.
+The stack is fixed at v1.0 levels. No new packages, no version changes. All v2.0 features are implementable within the current install. The one library that was installed but previously unused is `lucide-react` (already a dependency at ^0.577.0), which provides the X icon needed for remove buttons in PeopleSection and ItemsSection.
 
 **Core technologies:**
-- **React 19.2.1** — UI rendering — current stable, `useActionState` reduces third-party state needs
-- **Vite 6.x** — build tool — fast HMR, zero config, official Tailwind v4 integration path
-- **TypeScript 5.x** — type safety — essential for the calculation engine data model
-- **Tailwind CSS v4.2** — styling — CSS-first config (`@import "tailwindcss"`), `@tailwindcss/vite` plugin
-- **Vitest 3.x + @testing-library/react 16.x** — testing — native Vite integration, fast feedback
+- React 19: UI framework — already installed, no change
+- TypeScript 5: Type safety — already installed, no change
+- Vite 6: Build tool — already installed, no change
+- Tailwind CSS v4: Styling — already installed; no change
+- shadcn/ui: UI components — already installed; ToggleGroup pattern established for tip modes, reused for tax mode toggle
+- Vitest + jsdom: Testing — per-file jsdom override pattern already established
+- lucide-react: X icon for remove buttons — already installed, previously unused
+
+**What NOT to add:** no state management library (useReducer is sufficient for a single-screen app), no validation library (parseDollarsToCents pattern already handles numeric inputs), no float arithmetic for tax percentage (use `Math.round(taxPercent * subtotalCents / 100)`).
 
 ### Expected Features
 
-The feature set is well-established. Every competing product has the same table stakes. The differentiators that matter most for v1 are proportional tip/tax splitting (fairer than equal, builds trust with careful users) and explicit rounding remainder attribution (transparency is a feature here, not a nice-to-have).
+v1.0 delivered: add people, add items (assigned/shared), tip % presets (15/18/20%), tip split modes (equal/proportional), tax as dollar amount, tax split modes (equal/proportional), per-person summary with correct rounding, clipboard copy.
 
-Partial sharing by subset of people (e.g., "shared by 2 of 5") is explicitly deferred. It is the single largest complexity spike in the feature set — it requires multi-select UI and significantly complicates the data model — and is not required for a useful v1.
+**Must have (table stakes for v2.0):**
+- Remove a person — without this, any input error requires a full page refresh, breaking the "under 2 min" promise
+- Remove an item — same problem for item errors; simpler than remove person (no cascade)
+- Custom tip % — presets don't cover real receipts; engine already accepts `tipPercent: number`, so this is UI-only
+- Tax as % — many receipts show tax as %, requiring mental math to convert; engine unchanged (still receives taxCents)
+- Rounding note — the largest-remainder algorithm assigns an extra cent arbitrarily; without explanation, users distrust the output
 
-**Must have (table stakes):**
-- Add people by name — core identity for per-person output
-- Add line items with price and assignment — the data input model users understand
-- Shared items split equally among all diners — universal for appetizers and shared dishes
-- Tip input with presets (15/18/20%) and custom amount — every restaurant bill has one
-- Tax input as dollar amount or percentage — every restaurant bill has one
-- Tip and tax split mode: equal or proportional — proportional is the fair default
-- Per-person total summary with correct rounding — the entire point of the product
-- Mobile-first UI — users are at the table on their phones
+**Defer to v3+:**
+- Inline item editing — edit without delete-and-re-add
+- Rename a person — fix typo without cascade
+- Quantity per item ("3x Burger @ $12") — explicitly deferred in PROJECT.md
+- Undo stack — command pattern complexity not justified for a single-screen ephemeral app
+- Confirmation dialogs on remove — adds friction; re-add is trivial in a session-only app
 
-**Should have (competitive):**
-- Running subtotal visible per person during entry — live recalculation on every change
-- Rounding remainder attribution — "Alice absorbs the extra $0.01" builds trust
-- Share/copy summary as text — low effort, natural next step after calculation
-- Item quantity field — avoids duplicate line entries for common cases
-
-**Defer (v2+):**
-- Partial sharing by subset — high complexity spike, not needed for v1
-- Receipt OCR — out of scope, requires backend or third-party dependency
-- Payment integration — out of scope, requires backend and compliance surface
-- Bill history / persistence — out of scope for v1; localStorage is a future path
+**Open product decision:** when removing a person, orphaned items should be reassigned to 'shared' (research recommendation) rather than silently deleted. Items remain visible and auditable. Confirm as product intent before implementation.
 
 ### Architecture Approach
 
-The architecture is a centralized state store driving a pure calculation engine, with strictly unidirectional data flow: `User Action → State Store → Calculation Engine (pure) → Summary View`. The calculation engine is the architectural centerpiece — a pure function with no UI dependency and no side effects, independently testable before any UI is built. The Summary View renders only from calculation engine output and never reads raw state directly.
+All v2.0 changes are surgical modifications to existing files. No new components are introduced. State shape gains two new fields on `BillInput` (`taxInputMode: 'cents' | 'percent'`, `taxPercent: number`) and one new field on `BillResult` (`roundingNote: string | null`). Four new reducer actions are added: `REMOVE_PERSON`, `REMOVE_ITEM`, `SET_TAX_INPUT_MODE`, `SET_TAX_PERCENT`. The engine's integer-cent contract is preserved — tax percentage is converted to cents by the engine before any distribution logic runs.
 
-The data model stores all prices as integer cents. Shared item splits are always computed at summary time (not at item-entry time) to avoid stale person-list bugs. UUIDs are assigned to people and items at creation to prevent reference corruption on deletion.
-
-**Major components:**
-1. **People Manager** — manages `people[]` in state; no dependencies on other components
-2. **Items Manager** — manages `items[]`; reads `people[]` for assignment UI
-3. **Settings Panel** — manages `tipConfig` and `taxConfig`; tip/tax amounts and split modes
-4. **Calculation Engine** — pure function `calculate(state) => CalculationResult`; handles shared splits, proportional distribution, largest-remainder rounding
-5. **Summary View** — renders from `CalculationResult` only; never touches raw state
+**Files modified (no new files):**
+1. `src/types.ts` — add `taxInputMode`, `taxPercent` to `BillInput`; add `roundingNote` to `BillResult`
+2. `src/calculate.ts` — populate `roundingNote`; handle tax-as-percent to cents conversion
+3. `src/App.tsx` — new reducer actions; pass `billTotalCents` to TaxSection
+4. `src/components/TaxSection.tsx` — fix TAX-01 (sync taxCents prop); add tax-% mode toggle and input
+5. `src/components/TipSection.tsx` — add Custom option to ToggleGroup; add blur-dispatch text input
+6. `src/components/PeopleSection.tsx` — X button per person with REMOVE_PERSON dispatch
+7. `src/components/ItemsSection.tsx` — X button per item with REMOVE_ITEM dispatch
+8. `src/components/SummarySection.tsx` — render `roundingNote` if non-null
 
 ### Critical Pitfalls
 
-1. **Floating-point arithmetic** — `0.1 + 0.2 !== 0.3` in JavaScript. Store everything as integer cents from day one. Convert to dollars only at display boundaries. Retrofitting this later is painful.
+1. **Remove person leaves orphaned items silently dropping from total (CRITICAL)** — `calculate.ts` skips items where `assignedTo` is not in `state.people`. The `REMOVE_PERSON` reducer must atomically remap those items to `assignedTo: 'shared'`. Deleting them is wrong — they must remain visible and auditable.
 
-2. **Rounding that doesn't sum to bill total** — truncating each person's share independently loses cents. Use the largest-remainder method and assert `sum(perPersonTotals) === grandTotal` as a hard invariant.
+2. **TAX-01 must ship before tax-as-% is built (HIGH)** — TaxSection already ignores its `taxCents` prop (aliased as `_taxCents`). Building mode-switching on top of this unresolved prop drift would layer a second display-state bug on the first. Fix TAX-01 first, verify the dollar-amount flow, then add percent mode.
 
-3. **Tip calculated on the wrong base** — tip on `subtotal + tax` means users are tipping on tax. Correct formula: `person_total = person_items + person_tip_share + person_tax_share` where tip is always calculated on the pre-tax subtotal. Document and test this explicitly.
+3. **Custom tip % mid-type float jank (MEDIUM)** — dispatching `SET_TIP_PERCENT` on every keystroke causes input snapback mid-type (e.g., typing "18." dispatches 18 before the decimal is complete). Use blur-dispatch pattern, clamp to [0, 100], NaN fallback to 0.
 
-4. **Shared item splits using stale person count** — if "shared" means "split among all people currently in the bill," computing that at item-entry time (rather than at summary time) means adding or removing a person later silently corrupts all shared splits.
+4. **Stale `billTotalCents` in TaxSection for % conversion (MEDIUM)** — TaxSection cannot derive `billTotalCents` locally without going stale after any item or person change. App.tsx must pass it as a prop from the last `useMemo` result; TaxSection uses it only on blur.
 
-5. **NaN cascade from proportional split on zero subtotal** — `personTip = tip * (personSubtotal / 0)` produces NaN, which propagates to every downstream value. Guard every division; fall back to equal split when subtotal is zero.
+5. **Rounding note absorber identity via re-derivation (MEDIUM)** — the engine distributes remainder cents by array index; any UI attempt to re-derive the absorber may use a different sort order and name the wrong person. The engine must return `roundingNote` directly in `BillResult`, constructed at distribution time. SummarySection renders it verbatim.
 
 ## Implications for Roadmap
 
-Based on research, the dependency graph and pitfall phases point clearly to a 3-phase structure.
+Research supports a 4-phase structure ordered by dependency and risk, not by user-visible feature.
 
-### Phase 1: Foundation — Data Model and Calculation Engine
+### Phase 1: Baseline Fixes and Engine Extension
 
-**Rationale:** All correctness problems live here. The calculation engine is the highest-risk component and has no UI dependencies. Building and testing it in complete isolation, before any UI exists, eliminates the most common failure mode: discovering arithmetic bugs after UI complexity makes debugging difficult. The pitfall research is unambiguous — floating-point, rounding distribution, tip/tax formula, shared item split logic, and NaN guards all belong in Phase 1.
+**Rationale:** TAX-01 is a pre-existing bug that must be resolved before any further tax work — building tax-as-% on top of unresolved prop drift compounds the bug and makes both impossible to isolate. Rounding note is a pure engine addition (new field on `BillResult`) with no UI dependency; shipping it here means the type contract exists before SummarySection needs it. Both changes are low-risk and establish a clean, verified baseline for all subsequent phases.
 
-**Delivers:** Fully tested calculation engine; TypeScript interfaces for all state and result types; confirmed correct behavior for all edge cases (zero bill, single person, all shared items, proportional split on equal subtotals).
+**Delivers:** Correct TaxSection dollar-amount display (TAX-01 fixed), `roundingNote` in engine output, rounding note rendered in SummarySection. No new UI surfaces beyond the note.
 
-**Addresses:** Mathematical correctness (the product's core value proposition)
+**Addresses:** TAX-01 bug fix (unblocks Phase 4), rounding note (table stakes)
 
-**Avoids:**
-- Floating-point arithmetic errors (integer cents from day one)
-- Rounding distribution failures (largest-remainder method implemented and tested)
-- Tip/tax base formula errors (formula documented and tested as invariant)
-- Shared item stale-count bug (compute at summary time, not at entry time)
-- NaN cascade (guard all divisions)
-- UUID-keyed items to prevent reference corruption
+**Avoids:** Layering tax-as-% UI on top of unresolved TAX-01 prop drift; rounding note re-derivation bug (engine constructs the note, SummarySection renders verbatim)
 
-### Phase 2: Core UI — Input Components and State Wiring
+### Phase 2: Remove Capabilities
 
-**Rationale:** With a tested calculation engine, UI work is low-risk. This phase builds the input surfaces (People Manager, Items Manager, Settings Panel) and wires them to the state store via `useReducer`. The calculation engine is already correct; this phase is about making it accessible.
+**Rationale:** Remove item is the simplest possible remove feature — no cascade, no orphan handling, just `REMOVE_ITEM` filters `items[]` by id. It establishes the remove-button pattern: 44px tap target, lucide-react X icon, immediate dispatch, no confirmation dialog. Remove person follows immediately in the same phase — it reuses the established pattern and adds only the orphan-reassignment logic on top. Building both together isolates all "destructive input" UX decisions in one phase.
 
-**Delivers:** Functional single-screen UI — users can add people, add items, assign items, set tip/tax, and see per-person totals update live.
+**Delivers:** Users can correct input mistakes without restarting. Satisfies the two highest-value table-stakes features.
 
-**Uses:** React 19 `useReducer`, Tailwind CSS v4, Vite HMR for fast iteration
+**Addresses:** Remove item (table stakes), remove person (table stakes)
 
-**Implements:** People Manager, Items Manager, Settings Panel, Summary View (wired to calculation engine)
+**Avoids:** Orphan item silent drop — atomic reassign-to-shared in REMOVE_PERSON reducer (critical pitfall, must be implemented correctly or totals are silently wrong)
 
-**Avoids:**
-- Mobile input keyboard bug — use `inputmode="decimal"` not `type="number"` on all price inputs; test on real iOS Safari
-- Array-index reference corruption — UUIDs already in place from Phase 1 data model
+### Phase 3: Flexible Tip Input
 
-### Phase 3: Polish and Differentiators
+**Rationale:** Custom tip % is UI-only — the engine already accepts `tipPercent: number`. It is entirely independent of all other v2.0 changes and carries only one implementation risk (mid-type jank). Isolating it in its own phase keeps the scope narrow and the risk contained.
 
-**Rationale:** With a correct, functional UI in place, this phase adds the features that distinguish the product from a basic calculator: live running subtotals per person, rounding remainder attribution, share/copy summary, item quantity fields. These are low-risk additions that require the full calculation pipeline to already be working.
+**Delivers:** Custom tip % alongside preset buttons. Users on receipts with non-standard gratuity percentages no longer need to guess.
 
-**Delivers:** Production-ready UI with differentiating features; mobile-tested; "Start Over" with full state reset.
+**Addresses:** Custom tip % (table stakes)
 
-**Addresses:** Running subtotals, rounding transparency, share/copy summary, item quantity
+**Avoids:** Mid-type dispatch jank — blur-dispatch pattern (mirror TaxSection's existing approach), NaN fallback, clamp [0, 100]
 
-**Avoids:**
-- Partial reset bug — "Start Over" must reset every state field including tip/tax config
-- Negative total edge cases — clamp to $0 or explain credits explicitly
-- Name collision — key by UUID, display by name (already in data model)
-- Invalid tip/tax inputs — validate and clamp all numeric inputs
+### Phase 4: Tax as % Mode
+
+**Rationale:** Tax-as-% has the most UI complexity of any v2.0 feature: mode toggle, new text input, prop threading (`billTotalCents` from App.tsx), and integer arithmetic conversion. It depends on the clean TaxSection baseline from Phase 1. Building it last means every other feature is verified before the most complex change ships.
+
+**Delivers:** Users can enter tax as a percentage from the receipt without mental math. Mode toggle defaults to existing "$ Amount" behavior — zero regression risk.
+
+**Addresses:** Tax as % (table stakes)
+
+**Avoids:** Stale `billTotalCents` — passed as prop from App.tsx; float arithmetic — `Math.round(taxPercent * subtotalCents / 100)` resolves to integer before any distribution
 
 ### Phase Ordering Rationale
 
-- Phase 1 before Phase 2 is mandatory: the calculation engine has no UI dependencies and must be correct before UI complexity is added. Discovering a rounding bug after the UI is built is significantly harder to debug and fix.
-- Phase 2 before Phase 3: differentiating features (running subtotals, rounding notes, share/copy) all depend on the full calculation pipeline being wired to the UI. They cannot be built in isolation.
-- The architecture research explicitly states this build order: data types → calculation engine → state store → input components → summary view. The phase structure follows this dependency chain.
+- TAX-01 fix before any tax UI: prevents compounding bugs in the same file; Phase 4 depends on this
+- Rounding note engine before SummarySection UI: `BillResult` type must exist before the component references it
+- Remove item before remove person: establishes the button/dispatch pattern without cascade complexity, then person reuses it
+- Custom tip before tax as %: independent and simpler; tax-as-% benefits from everything else being stable
+- Zero new dependencies across all phases: no install or version risk at any point
 
 ### Research Flags
 
-Phases with standard patterns (research-phase not needed):
-- **Phase 1:** Calculation engine patterns for bill splitting are well-documented; largest-remainder method is standard. No novel integration work.
-- **Phase 2:** React `useReducer` + Tailwind CSS v4 + Vite is a standard, well-documented stack combination. No novel integration work.
-- **Phase 3:** Clipboard API and share sheet are standard browser APIs. No novel integration work.
+All phases have standard, well-specified implementation paths. No phase requires a `/gsd:research-phase` call during planning.
 
-No phases require deeper research during planning. The domain is well-understood, the stack is mainstream, and the pitfalls are fully enumerated.
+**Skip research-phase:**
+- **Phase 1:** Well-understood bug fix (TAX-01 root cause identified at source level) plus additive engine field. Implementation path is fully explicit.
+- **Phase 2:** Remove button pattern is established by research; cascade logic (orphan reassignment) is fully specified in reducer pseudocode.
+- **Phase 3:** Blur-dispatch pattern already exists in TaxSection. Custom tip mirrors it exactly.
+- **Phase 4:** Most complex but fully specified: prop threading, conversion formula, TAX-01 pre-condition, and integer arithmetic guard all documented.
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
 |------|------------|-------|
-| Stack | HIGH | React, Vite, TypeScript versions confirmed from official docs; Tailwind v4 breaking changes confirmed from tailwindcss.com |
-| Features | MEDIUM | Based on competitive analysis of 6 products (Splitwise, Tab, Divvy, Billr, SplitBill, Spliddit); core feature set is stable |
-| Architecture | HIGH | Well-established patterns for calculation-heavy frontend apps; unidirectional data flow and pure calculation engine are standard |
-| Pitfalls | HIGH (math), MEDIUM (UX/mobile) | Floating-point and rounding pitfalls are deterministic and well-documented; UX/mobile pitfalls are consensus-based |
+| Stack | HIGH | Direct codebase inspection of package.json; zero new dependencies confirmed |
+| Features | MEDIUM-HIGH | Features clearly scoped from v1.0 audit; one open product decision (orphan handling on remove-person) |
+| Architecture | HIGH | Direct source inspection of all modified files; type changes and reducer actions fully specified |
+| Pitfalls | HIGH | All pitfalls grounded in actual v1.0 source code; root causes identified with file and line references |
 
 **Overall confidence:** HIGH
 
 ### Gaps to Address
 
-- **Mobile input UX:** DevTools emulation does not replicate real iOS Safari/Android Chrome keyboard behavior. Actual device testing is required to validate the `inputmode="decimal"` fix before shipping. Flag this as a required testing step in Phase 2.
-- **Tailwind v4 tooling maturity:** v4 is recently stable. If unexpected CSS-first config issues arise during Phase 2 scaffolding, v3 is a fallback with no feature loss for this project scope.
-- **Partial sharing deferral:** The decision to defer subset sharing to v2 is based on complexity assessment, not user research. If the target audience commonly splits items between subsets of the party (e.g., couples at a group dinner), this deferral should be revisited before finalizing v1 scope.
+- **Remove person cascade decision:** Research recommends reassigning orphaned items to 'shared' rather than deleting them (items remain auditable, no silent data loss). This is the right call technically, but should be confirmed as product intent before implementation. If the decision reverses to "delete orphaned items", the reducer logic changes but the critical pitfall (silent total drop) is equally avoided by either approach — the key is that the reducer handles it atomically.
+
+- **Rounding note plural absorbers:** Research specifies `"[Name] absorbs the extra $0.01"` for a single absorber. If multiple people absorb remainder cents (edge case: several items each with a one-cent remainder), the note format needs to handle plural absorbers. The engine should be designed to handle this gracefully even if the v2.0 UI only renders a single-absorber message.
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- react.dev — React 19.2.1 version confirmation, `useActionState` API
-- vitejs.dev — Vite 6.x current stable
-- tailwindcss.com — Tailwind CSS v4.2, CSS-first config, `@tailwindcss/vite` plugin, breaking changes from v3
-- vitest.dev — Vitest 3.x current stable
-
-### Secondary (MEDIUM confidence)
-- Competitive analysis: Splitwise, Tab, Divvy, Billr, SplitBill, Spliddit — feature set and table stakes
-- Community consensus — largest-remainder method as standard rounding approach for bill splitting
-
-### Tertiary (LOW confidence)
-- Mobile input behavior — `inputmode="decimal"` fix is widely cited but requires real-device validation per research notes
+- Direct codebase inspection: `src/types.ts`, `src/calculate.ts`, `src/rounding.ts`, `src/App.tsx` — state shape, engine contract, reducer patterns, rounding implementation
+- Direct codebase inspection: `src/components/TaxSection.tsx`, `src/components/TipSection.tsx`, `src/components/PeopleSection.tsx`, `src/components/ItemsSection.tsx`, `src/components/SummarySection.tsx` — existing component patterns and TAX-01 root cause
+- Direct codebase inspection: `package.json` — confirmed zero new dependencies required for v2.0
 
 ---
-*Research completed: 2026-03-16*
+*Research completed: 2026-03-21*
 *Ready for roadmap: yes*

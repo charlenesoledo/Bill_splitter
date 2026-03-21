@@ -1,76 +1,128 @@
-# Features Research: Expense Splitter
+# Feature Landscape
 
-**Domain:** Restaurant bill splitting / expense splitting web app
-**Researched:** 2026-03-16
-**Confidence:** MEDIUM — findings based on analysis of Splitwise, Tab, Divvy, Billr, SplitBill, and Spliddit. Core feature set is stable and well-established.
+**Domain:** Bill-splitting / expense-splitting web app (frontend-only, restaurant context)
+**Researched:** 2026-03-21
+**Milestone:** v2.0 — editing capabilities and flexible tip/tax inputs
+**Overall confidence:** MEDIUM-HIGH
 
 ---
 
-## Table Stakes (must have or users leave)
+## Context: What v1.0 Already Has
+
+Built and shipped: add people, add items (assigned/shared), tip % selection (15/18/20), tip split mode (equal/proportional), tax as dollar amount, tax split mode (equal/proportional), per-person summary with correct rounding, clipboard copy.
+
+**v2.0 adds:** remove person, remove item, custom tip %, tax as %, rounding note display, fix TAX-01 prop drift.
+
+---
+
+## Table Stakes
 
 | Feature | Why Expected | Complexity | Notes |
 |---------|--------------|------------|-------|
-| Add people by name | Core identity for per-person output | Low | Names only; no accounts |
-| Add line items with price | The data input model every user understands | Low | Name + dollar amount |
-| Assign item to one person | Most items belong to one person | Low | Single-select assignment |
-| Mark item as shared (split equally) | Appetizers, shared dishes are universal | Medium | Must split across all sharers, not just all diners |
-| Tip input (% or custom) | Every restaurant bill has a tip | Low | Common presets: 15/18/20/25%; custom dollar amount |
-| Tax input (% or amount) | Every restaurant bill has tax | Low | Dollar amount is most reliable (read directly off receipt) |
-| Per-person total summary | The whole point — "Sarah owes $34.50" | Medium | Requires correct accumulation |
-| Totals must sum to bill total | Mathematical correctness IS the product | High | Rounding error kills user trust — must be handled explicitly |
-| Mobile-friendly UI | Users are at the table on their phones | Medium | Touch targets, readable in dim lighting |
+| Remove a person | No remove = must refresh and start over. Breaks the "under 2 min" promise. | Medium | Cascade required: removed person's items must be handled (delete or reassign to shared — open product decision) |
+| Remove an item | Items entered with wrong price/name require a full restart otherwise. | Low | Self-contained, no cascade. |
+| Custom tip % | 15/18/20% doesn't cover all cases. Restaurants increasingly suggest 18/20/22%. | Low-Medium | Engine already accepts `tipPercent: number` — UI-only change. |
+| Tax as % | Many US receipts show tax as %. Computing dollar amount requires mental math. | Low-Medium | Mode toggle ($ vs %). Engine still receives taxCents — conversion happens before dispatch. |
+| Rounding note | Largest-remainder assigns extra cent to one person arbitrarily. Without explanation, trust breaks. | Low | Engine already tracks the absorber — just needs to surface it in BillResult. |
 
-## Differentiators (competitive advantage)
+---
 
-| Feature | Value Proposition | Complexity | Notes |
-|---------|-------------------|------------|-------|
-| Tip split: proportional vs equal | Equal tip punishes light eaters; proportional is fairer | Medium | Requires per-person subtotal as intermediate step |
-| Tax split: proportional vs equal | Same argument — proportional is mathematically fairer | Medium | Shared dependency with tip split mode |
-| Partial sharing (subset of people) | Some items are shared by 2 of 5, not all 5 | High | Multi-select UI; biggest complexity spike in this tier |
-| Running subtotal visible per person | Users want to see the math build as items are added | Medium | Live recalculation on every change |
-| Rounding remainder attribution | Show who absorbs the extra penny — transparency builds trust | Medium | e.g., "Alice pays the extra $0.01" |
-| Share/copy summary as text | Natural next step: send totals to the group chat | Low | Clipboard API / share sheet; no backend needed |
-| Item quantity field | Ordering two of the same item is common | Low | Avoids duplicate line entry |
+## Differentiators (Deferred)
 
-## Anti-Features (deliberately NOT building)
+| Feature | Value | Complexity | Decision |
+|---------|-------|------------|----------|
+| Inline item editing | Edit without delete-and-re-add | High | Defer v3+ |
+| Rename a person | Fix typo without cascade | Medium | Defer v3+ |
+| Quantity per item | "3x Burger @ $12" | Medium | Explicitly deferred in PROJECT.md |
 
-| Anti-Feature | Why Avoid | What to Do Instead |
-|--------------|-----------|-------------------|
-| Receipt OCR / photo import | High complexity, error-prone, requires backend or third-party dependency | Manual item entry — fast enough for a 6-8 item restaurant bill |
-| Payment integration (Venmo, Zelle) | OAuth, API keys, backend, compliance surface | Show the amounts; users settle however they choose |
-| User accounts / authentication | No backend in v1; auth adds friction at the table | Ephemeral session; splitting is a one-time calculation |
-| Bill history / persistence | No backend in v1; splits are never revisited | localStorage is a future path; don't architect for it now |
-| Group management / recurring splits | That's Splitwise's product. Different use case entirely | Stay focused on the end-of-dinner moment |
-| Currency conversion | API dependency and international edge cases | Single currency; display whatever the user inputs |
+---
+
+## Anti-Features
+
+| Avoid | Why |
+|-------|-----|
+| Confirmation dialog on remove | Adds friction; session-only app, re-add is trivial |
+| Undo stack | Command pattern complexity not justified for single-screen ephemeral app |
+| Animated removal transitions | Utility tool used in a hurry — no transitions needed |
+
+---
 
 ## Feature Dependencies
 
 ```
-Tip split mode (proportional)   → Per-person subtotal calculation
-Tax split mode (proportional)   → Per-person subtotal calculation
-Per-person subtotal calculation → Item assignment (who owns what)
-Item assignment                 → Add people + Add items
-Partial sharing (subset)        → Add people + Add items (multi-select UI)
-Rounding remainder attribution  → Per-person total calculation
-Share/copy summary              → Per-person total summary
+Remove person
+  └── Cascade required on state.items
+      Open question: delete orphaned items OR reassign to 'shared'?
+      Recommendation: reassign to 'shared' — items remain visible and auditable
+      Reducer: REMOVE_PERSON filters people[] and remaps items[]
+
+Remove item
+  └── No cascade. REMOVE_ITEM filters items[] by id.
+
+Custom tip %
+  └── Engine: no changes (tipPercent: number already)
+      UI: add "Custom" option to ToggleGroup, reveal text input below
+      Dispatch SET_TIP_PERCENT on blur only (not onChange)
+
+Tax as %
+  └── Engine: no changes (still receives taxCents)
+      State: add taxInputMode: 'cents' | 'percent' and taxPercent: number to BillInput
+      Computation: taxCents = Math.round(taxPercent * subtotalCents / 100)
+      Fix TAX-01 simultaneously — same file, same refactor
+
+Rounding note
+  └── Engine: add roundingNote: string | null to BillResult
+      UI: SummarySection renders it below per-person breakdown when non-null
 ```
 
-Key insight: proportional tip and tax splitting both depend on knowing each person's item subtotal BEFORE tip/tax are applied. The data model must store per-person item totals as an intermediate step.
+---
 
-## MVP Recommendation
+## UX Behavior Specifications
 
-**Include in v1:**
-1. Add people by name
-2. Add items with price, assign to one person or mark as shared (all diners)
-3. Tip input with presets (15/18/20%) and custom
-4. Tax input as dollar amount or percentage
-5. Tip and tax split mode: equal OR proportional
-6. Per-person total summary with correct rounding
-7. Mobile-first UI
+### Remove Person
+- X button beside each person's name badge in PeopleSection
+- 44px minimum tap target (matches existing `min-h-11` convention)
+- Immediate removal, no confirmation dialog
+- Orphaned items reassigned to 'shared' (not silently deleted)
 
-**Defer to v2:**
-- Partial sharing by subset (UI complexity spike)
-- Receipt OCR (explicitly out of scope per PROJECT.md)
-- Payment links (explicitly out of scope per PROJECT.md)
-- History/persistence (explicitly out of scope per PROJECT.md)
-- Share/copy summary (include if time allows — low effort)
+### Remove Item
+- X button beside each item row in ItemsSection
+- 44px minimum tap target
+- Immediate removal, no cascade
+
+### Custom Tip %
+- Add "Custom" as fourth option in existing ToggleGroup (15% / 18% / 20% / Custom)
+- When selected: reveal text input below the toggle
+- `inputMode="decimal"`, dispatch on blur only, clamp to [0, 100]
+
+### Tax as %
+- Toggle control: "$ Amount" | "% of subtotal" — default stays "$ Amount"
+- % mode: text input, dispatch computed taxCents on blur
+- TAX-01 fix: sync taxCents prop into local display state (remove `_taxCents` alias)
+
+### Rounding Note
+- Location: below per-person breakdown, above grand total
+- Text: "[Name] absorbs the extra $0.01"
+- Style: `text-sm text-muted-foreground`
+- Only shown when engine returns non-null roundingNote
+
+---
+
+## Build Order Recommendation
+
+1. Remove item (no cascade, lowest risk, establishes pattern)
+2. Remove person (cascade on items, medium complexity)
+3. Custom tip % (UI-only, independent)
+4. Tax as % + fix TAX-01 (bundle — same file, related concerns)
+5. Rounding note (small engine change + trivial UI)
+
+---
+
+## Open Questions
+
+- **Remove person cascade:** delete orphaned items vs. reassign to 'shared'. Research recommends reassign-to-shared — items remain visible and no data is silently lost. Product decision.
+
+---
+
+*Feature research for: Expense Splitter v2.0 — Edit & Flexibility*
+*Researched: 2026-03-21*
