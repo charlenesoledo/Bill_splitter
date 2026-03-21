@@ -8,6 +8,18 @@ A web app for splitting restaurant bills fairly among friends. Users add people,
 
 Every person at the table gets an accurate, fair total — accounting for what they ordered, shared items, tip, and tax — in under two minutes.
 
+## Current Milestone: v2.0 Edit & Flexibility
+
+**Goal:** Let users fix mistakes and customize tip/tax inputs so a dinner split can be completed without starting over.
+
+**Target features:**
+- Remove a person from the bill
+- Remove an item from the bill
+- Custom tip percentage input
+- Tax as percentage input
+- Rounding note ("Alice absorbs the extra $0.01")
+- Fix TAX-01 prop drift (TaxSection.tsx latent bug)
+
 ## Requirements
 
 ### Validated
@@ -24,12 +36,16 @@ Every person at the table gets an accurate, fair total — accounting for what t
 
 ### Active
 
-- [ ] Custom tip percentage input (v2)
-- [ ] Remove a person from the bill (v2)
-- [ ] Remove an item from the bill (v2)
-- [ ] Enter item quantity (v2)
-- [ ] Enter tax as a percentage (v2)
-- [ ] Rounding note shown ("Alice absorbs the extra $0.01") (v2)
+- [ ] Remove a person from the bill — v2.0
+- [ ] Remove an item from the bill — v2.0
+- [ ] Custom tip percentage input — v2.0
+- [ ] Enter tax as a percentage — v2.0
+- [ ] Rounding note shown ("Alice absorbs the extra $0.01") — v2.0
+- [ ] Fix TaxSection.tsx prop drift (TAX-01) — v2.0
+
+### Out of Scope (v2.0)
+
+- Enter item quantity — deferred to v3+
 
 ### Out of Scope
 
@@ -70,4 +86,4 @@ Known tech debt: no 02-VERIFICATION.md (Phase 2); TaxSection.tsx latent prop dri
 | parseDollarsToCents replaces comma before stripping non-numeric | iOS decimal comma (12,99) handled correctly | ✓ Good — mobile input works correctly |
 
 ---
-*Last updated: 2026-03-17 after v1.0 milestone*
+*Last updated: 2026-03-21 after v2.0 milestone started*

@@ -1,33 +1,34 @@
 ---
 gsd_state_version: 1.0
 milestone: v2.0
-milestone_name: TBD
-status: planning_next_milestone
-stopped_at: v1.0 milestone complete
-last_updated: "2026-03-17T00:00:00.000Z"
-last_activity: 2026-03-17 — v1.0 MVP shipped
+milestone_name: Edit & Flexibility
+status: defining_requirements
+stopped_at: Milestone v2.0 started
+last_updated: "2026-03-21T00:00:00.000Z"
+last_activity: 2026-03-21 — Milestone v2.0 started
 progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-17)
+See: .planning/PROJECT.md (updated 2026-03-21)
 
 **Core value:** Every person at the table gets an accurate, fair total — accounting for what they ordered, shared items, tip, and tax — in under two minutes.
-**Current focus:** Planning next milestone — run `/gsd:new-milestone`
+**Current focus:** v2.0 — defining requirements
 
 ## Current Position
 
-Phase: 3 of 3 (complete)
-Status: v1.0 shipped — planning next milestone
-Last activity: 2026-03-17 — v1.0 MVP milestone archived
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-03-21 — Milestone v2.0 started
 
 Progress: [██████████] 100%
 
