@@ -5,6 +5,7 @@ import type { BillAction } from '@/App'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
+import { X } from 'lucide-react'
 
 interface PeopleSectionProps {
   people: Person[]
@@ -44,7 +45,17 @@ export default function PeopleSection({ people, dispatch }: PeopleSectionProps) 
       ) : (
         <div className="flex flex-wrap gap-2">
           {people.map(person => (
-            <Badge key={person.id}>{person.name}</Badge>
+            <div key={person.id} className="flex items-center gap-1">
+              <Badge>{person.name}</Badge>
+              <button
+                type="button"
+                aria-label={`Remove ${person.name}`}
+                onClick={() => dispatch({ type: 'REMOVE_PERSON', id: person.id })}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <X size={14} />
+              </button>
+            </div>
           ))}
         </div>
       )}
