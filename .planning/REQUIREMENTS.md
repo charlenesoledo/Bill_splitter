@@ -1,86 +1,82 @@
 # Requirements: Expense Splitter
 
-**Defined:** 2026-03-16
+**Defined:** 2026-03-21
 **Core Value:** Every person at the table gets an accurate, fair total — accounting for what they ordered, shared items, tip, and tax — in under two minutes.
 
-## v1 Requirements
+## v2.0 Requirements
 
-### People
+Requirements for milestone v2.0 Edit & Flexibility. Each maps to roadmap phases.
 
-- [x] **PEOP-01**: User can add people to the bill by name
+### Edit Capabilities
 
-### Items
-
-- [x] **ITEM-01**: User can add items with a name and price
-- [x] **ITEM-02**: User can assign an item to one specific person
-- [x] **ITEM-03**: User can mark an item as shared (split equally among all people)
+- [ ] **PEOP-02**: User can remove a person from the bill (orphaned items reassign to 'shared')
+- [ ] **ITEM-04**: User can remove an item from the bill
 
 ### Tip
 
-- [x] **TIP-01**: User can select a tip percentage from presets (15%, 18%, 20%)
-- [x] **TIP-02**: User can split tip equally among all people
-- [x] **TIP-03**: User can split tip proportionally based on each person's item subtotal
+- [ ] **TIP-04**: User can enter a custom tip percentage alongside the preset options
 
 ### Tax
 
-- [x] **TAX-01**: User can enter tax as a dollar amount
-- [x] **TAX-02**: User can split tax proportionally based on each person's item subtotal
+- [ ] **INT-01**: Tax amount entered by user correctly propagates to all person totals (resolves TaxSection prop drift)
+- [ ] **TAX-03**: User can enter tax as a percentage of the bill total instead of a dollar amount
 
 ### Summary
 
-- [x] **SUMM-01**: User sees per-person totals ("Sarah owes $34.50") with correct rounding that sums to bill total
-- [x] **SUMM-02**: User can copy the bill summary as text
+- [ ] **SUMM-03**: User sees a rounding note when one person absorbs extra cents (e.g., "Alice absorbs the extra $0.01")
 
-## v2 Requirements
+## v3+ Requirements
+
+Deferred to future releases. Tracked but not in current roadmap.
+
+### Edit Capabilities
+
+- **EDIT-01**: User can edit an item inline without delete-and-re-add
+- **EDIT-02**: User can rename a person without cascade delete
+- **EDIT-03**: User can undo a remove action
 
 ### Items
-- **ITEM-V2-01**: User can remove an item from the bill
-- **ITEM-V2-02**: User can enter item quantity to avoid duplicate line entries
 
-### People
-- **PEOP-V2-01**: User can remove a person from the bill
+- **ITEM-05**: User can enter item quantity (e.g., 3x Burger @ $12)
 
-### Tip
-- **TIP-V2-01**: User can enter a custom tip percentage
+### Sharing
 
-### Tax
-- **TAX-V2-01**: User can enter tax as a percentage
-
-### Summary
-- **SUMM-V2-01**: Rounding note shown ("Alice absorbs the extra $0.01")
+- **SHARE-01**: User can assign an item to a subset of people (partial sharing)
 
 ## Out of Scope
 
+Explicitly excluded. Documented to prevent scope creep.
+
 | Feature | Reason |
 |---------|--------|
+| Confirmation dialogs on remove | Adds friction; re-add is trivial in a session-only app |
+| Undo stack | Command pattern complexity not justified for single-screen ephemeral app |
+| Inline item editing | Deferred — delete-and-re-add is sufficient for v2.0 |
+| Rename a person | Deferred — cascade complexity; remove-and-re-add is sufficient for v2.0 |
 | Receipt photo / OCR | High complexity, requires backend or third-party dependency |
-| Payment links (Venmo, PayPal) | Not core to the calculation problem |
-| Save and share splits | No backend in v1 |
-| Bill history | No persistence in v1 |
-| User accounts / auth | Adds friction; ephemeral session is sufficient |
-| Partial sharing by subset | UI complexity spike — defer to v2+ |
+| Venmo / payment links | Not core to the calculation problem |
+| Save and share splits | No backend; ephemeral session sufficient |
+| Bill history | No persistence needed |
+| User accounts / auth | Adds friction, out of scope |
 
 ## Traceability
 
+Which phases cover which requirements. Updated during roadmap creation.
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PEOP-01 | Phase 2 | Complete |
-| ITEM-01 | Phase 2 | Complete |
-| ITEM-02 | Phase 2 | Complete |
-| ITEM-03 | Phase 2 | Complete |
-| TIP-01 | Phase 2 | Complete |
-| TIP-02 | Phase 2 | Complete |
-| TIP-03 | Phase 2 | Complete |
-| TAX-01 | Phase 2 | Complete |
-| TAX-02 | Phase 2 | Complete |
-| SUMM-01 | Phase 3 | Complete |
-| SUMM-02 | Phase 3 | Complete |
+| INT-01 | Phase ? | Pending |
+| SUMM-03 | Phase ? | Pending |
+| PEOP-02 | Phase ? | Pending |
+| ITEM-04 | Phase ? | Pending |
+| TIP-04 | Phase ? | Pending |
+| TAX-03 | Phase ? | Pending |
 
 **Coverage:**
-- v1 requirements: 11 total
-- Mapped to phases: 11
-- Unmapped: 0 ✓
+- v2.0 requirements: 6 total
+- Mapped to phases: 0
+- Unmapped: 6 ⚠️
 
 ---
-*Requirements defined: 2026-03-16*
-*Last updated: 2026-03-16 after roadmap creation*
+*Requirements defined: 2026-03-21*
+*Last updated: 2026-03-21 after initial definition*
