@@ -27,7 +27,7 @@ const initialState: BillInput = {
 }
 
 // ─── Reducer ──────────────────────────────────────────────────────────────────
-function billReducer(state: BillInput, action: BillAction): BillInput {
+export function billReducer(state: BillInput, action: BillAction): BillInput {
   switch (action.type) {
     case 'ADD_PERSON': {
       const id = crypto.randomUUID()

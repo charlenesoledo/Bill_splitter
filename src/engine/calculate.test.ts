@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { calculateBill } from './calculate'
 import type { BillInput } from './types'
+import { billReducer } from '@/App'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -332,5 +333,103 @@ describe('calculateBill — roundingNote (SUMM-03)', () => {
       taxSplitMode: 'equal',
     }))
     expect(result.roundingNote).toBe('Rounding: Alice +$0.01')
+  })
+})
+
+// ─── ITEM-04: REMOVE_ITEM reducer ─────────────────────────────────────────────
+
+describe('billReducer — REMOVE_ITEM (ITEM-04)', () => {
+  const baseState: BillInput = {
+    people: [{ id: 'p1', name: 'Alice' }, { id: 'p2', name: 'Bob' }],
+    items: [
+      { id: 'i1', name: 'Pizza', priceCents: 1200, assignedTo: 'p1' },
+      { id: 'i2', name: 'Salad', priceCents: 900, assignedTo: 'shared' },
+    ],
+    tipPercent: 0,
+    tipSplitMode: 'equal',
+    taxCents: 0,
+    taxSplitMode: 'equal',
+  }
+
+  it('removes the item with matching id', () => {
+    // @ts-expect-error REMOVE_ITEM not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_ITEM', id: 'i1' })
+    expect(next.items).toHaveLength(1)
+    expect(next.items.find(i => i.id === 'i1')).toBeUndefined()
+  })
+
+  it('keeps all other items intact', () => {
+    // @ts-expect-error REMOVE_ITEM not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_ITEM', id: 'i1' })
+    expect(next.items.find(i => i.id === 'i2')).toBeDefined()
+  })
+
+  it('does not affect people', () => {
+    // @ts-expect-error REMOVE_ITEM not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_ITEM', id: 'i1' })
+    expect(next.people).toHaveLength(2)
+  })
+})
+
+// ─── PEOP-02: REMOVE_PERSON reducer ───────────────────────────────────────────
+
+describe('billReducer — REMOVE_PERSON (PEOP-02)', () => {
+  const baseState: BillInput = {
+    people: [{ id: 'p1', name: 'Alice' }, { id: 'p2', name: 'Bob' }],
+    items: [
+      { id: 'i1', name: 'Pizza', priceCents: 1200, assignedTo: 'p1' },
+      { id: 'i2', name: 'Salad', priceCents: 900, assignedTo: 'shared' },
+      { id: 'i3', name: 'Burger', priceCents: 1000, assignedTo: 'p2' },
+    ],
+    tipPercent: 0,
+    tipSplitMode: 'equal',
+    taxCents: 0,
+    taxSplitMode: 'equal',
+  }
+
+  it('removes the person with matching id from people', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    expect(next.people).toHaveLength(1)
+    expect(next.people.find(p => p.id === 'p1')).toBeUndefined()
+  })
+
+  it('reassigns orphaned items to shared (not dropped)', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    expect(next.items).toHaveLength(3)
+    expect(next.items.find(i => i.id === 'i1')!.assignedTo).toBe('shared')
+  })
+
+  it('leaves items assigned to other people unchanged', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    expect(next.items.find(i => i.id === 'i3')!.assignedTo).toBe('p2')
+  })
+
+  it('leaves items already assigned to shared unchanged', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    expect(next.items.find(i => i.id === 'i2')!.assignedTo).toBe('shared')
+  })
+
+  it('post-removal: calculateBill produces no NaN in any perPerson total', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    const result = calculateBill(next)
+    result.perPerson.forEach(p => {
+      expect(p.subtotalCents).not.toBeNaN()
+      expect(p.tipCents).not.toBeNaN()
+      expect(p.taxCents).not.toBeNaN()
+      expect(p.totalCents).not.toBeNaN()
+    })
+  })
+
+  it('post-removal: sum of perPerson totals equals grandTotalCents', () => {
+    // @ts-expect-error REMOVE_PERSON not yet in BillAction union — RED state
+    const next = billReducer(baseState, { type: 'REMOVE_PERSON', id: 'p1' })
+    const result = calculateBill(next)
+    const sum = result.perPerson.reduce((acc, p) => acc + p.totalCents, 0)
+    expect(sum).toBe(result.grandTotalCents)
   })
 })
