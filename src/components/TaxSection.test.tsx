@@ -59,3 +59,31 @@ describe('TaxSection (TAX-02 — split mode)', () => {
     expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_SPLIT_MODE', mode: 'proportional' })
   })
 })
+
+describe('TaxSection (INT-01 — prop sync)', () => {
+  it('input is empty when taxCents prop is 0 on initial render', () => {
+    const dispatch = vi.fn()
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" dispatch={dispatch} />)
+    const input = screen.getByPlaceholderText('0.00') as HTMLInputElement
+    expect(input.value).toBe('')
+  })
+
+  it('input shows formatted value when taxCents prop is non-zero on initial render', () => {
+    const dispatch = vi.fn()
+    render(<TaxSection taxCents={850} taxSplitMode="proportional" dispatch={dispatch} />)
+    const input = screen.getByPlaceholderText('0.00') as HTMLInputElement
+    expect(input.value).toBe('8.50')
+  })
+
+  it('input clears when taxCents prop resets to 0 after being non-zero', () => {
+    const dispatch = vi.fn()
+    const { rerender } = render(
+      <TaxSection taxCents={850} taxSplitMode="proportional" dispatch={dispatch} />
+    )
+    const input = screen.getByPlaceholderText('0.00') as HTMLInputElement
+    expect(input.value).toBe('8.50')
+
+    rerender(<TaxSection taxCents={0} taxSplitMode="proportional" dispatch={dispatch} />)
+    expect(input.value).toBe('')
+  })
+})
