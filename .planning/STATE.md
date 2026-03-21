@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
-status: defining_requirements
-stopped_at: Milestone v2.0 started
+status: ready_to_plan
+stopped_at: v2.0 roadmap created — Phase 4 ready to plan
 last_updated: "2026-03-21T00:00:00.000Z"
-last_activity: 2026-03-21 — Milestone v2.0 started
+last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
-  total_phases: 0
+  total_phases: 4
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -21,21 +21,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-21)
 
 **Core value:** Every person at the table gets an accurate, fair total — accounting for what they ordered, shared items, tip, and tax — in under two minutes.
-**Current focus:** v2.0 — defining requirements
+**Current focus:** Phase 4 — Baseline Fixes and Engine Extension
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-03-21 — Milestone v2.0 started
+Phase: 4 of 7 (Baseline Fixes and Engine Extension)
+Plan: 0 of ? in current phase
+Status: Ready to plan
+Last activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 
-Progress: [██████████] 100%
+Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shipped)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+- Total plans completed: 11 (v1.0)
 - Average duration: —
 - Total execution time: —
 
@@ -43,13 +43,6 @@ Progress: [██████████] 100%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
-
-**Recent Trend:**
-- Last 5 plans: —
-- Trend: —
-
-*Updated after each plan completion*
 | Phase 01-foundation P01 | 6 | 2 tasks | 8 files |
 | Phase 01-foundation P02 | 2 | 2 tasks | 3 files |
 | Phase 02-input-ui P01 | 4min | 2 tasks | 12 files |
@@ -58,6 +51,12 @@ Progress: [██████████] 100%
 | Phase 03-summary-and-copy P02 | 1min | 1 tasks | 1 files |
 | Phase 03-summary-and-copy P03 | 0 | 1 tasks | 0 files |
 
+**Recent Trend:**
+- Last 5 plans: —
+- Trend: Stable
+
+*Updated after each plan completion*
+
 ## Accumulated Context
 
 ### Decisions
@@ -65,25 +64,11 @@ Progress: [██████████] 100%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Stack: React 19 + Vite 6 + TypeScript 5 + Tailwind CSS v4 (CSS-first config, no tailwind.config.js)
-- Architecture: Pure calculation engine as isolated function before any UI; integer-cent arithmetic; largest-remainder rounding
-- State: useReducer (no external state library needed for single-screen app)
-- Phase 1: Build and test calculation engine in complete isolation before introducing UI complexity
-- [Phase 01-foundation]: Exclude *.test.ts from tsconfig.app.json build to allow RED TDD state with clean npm run build
-- [Phase 01-foundation]: Add @/* path alias to tsconfig and vite.config.ts — required by shadcn component resolution
-- [Phase 01-foundation]: grandTotalCents derived from perPerson.reduce() to guarantee rounding invariant by construction
-- [Phase 01-foundation]: Shared items split via distributeEqually (equal split regardless of per-person subtotal)
-- [Phase 01-foundation]: tipTotalCents uses Math.round (not Math.floor) on bill * tipPercent / 100
-- [Phase 02-input-ui]: Per-file jsdom override (// @vitest-environment jsdom) chosen over global config change to preserve Phase 1 node environment
-- [Phase 02-input-ui]: parseDollarsToCents replaces comma before stripping non-numeric chars to correctly handle iOS decimal comma (12,99 → 1299)
-- [Phase 02-input-ui]: void dispatch pattern used to suppress unused-variable TS error until Wave 3 wires section components
-- [Phase 02-input-ui]: Person import removed from App.tsx (unused directly — used indirectly via BillInput state shape)
-- [Phase 03-summary-and-copy]: formatCents defined inline in SummarySection.tsx (not shared utility)
-- [Phase 03-summary-and-copy]: Object.defineProperty at module scope for clipboard mock in jsdom (beforeEach Object.assign fails on read-only property)
-- [Phase 03-summary-and-copy]: act() + Promise.resolve() flush pattern for async clipboard handler testing
-- [Phase 03-summary-and-copy]: SummarySection added as final child in space-y-8 layout — result flows directly from useMemo with no intermediate adapter
-- [Phase 03-summary-and-copy]: void result placeholder removed now that SummarySection consumes result — no longer needed to suppress TypeScript unused-variable warning
-- [Phase 03-summary-and-copy]: Phase 03 fully approved by human verification — no issues found, no follow-up needed
+- [v2.0 research]: Remove person cascade — orphaned items reassigned to 'shared', not deleted. Confirmed 2026-03-21.
+- [v2.0 research]: TAX-01 (INT-01) must ship in Phase 4 before TAX-03 is built — building tax-as-% on unresolved prop drift would compound the bug.
+- [v2.0 research]: Blur-dispatch pattern for custom tip % — prevents mid-type input snapback; mirrors existing TaxSection approach.
+- [v2.0 research]: Tax percentage converted to integer cents using `Math.round(taxPercent * subtotalCents / 100)` before distribution — preserves integer-cent contract.
+- [Phase 03-summary-and-copy]: Phase 03 fully approved by human verification — no issues found.
 
 ### Pending Todos
 
@@ -91,10 +76,11 @@ None yet.
 
 ### Blockers/Concerns
 
-- Tech debt from v1.0: no 02-VERIFICATION.md; TaxSection.tsx prop drift (TAX-01) — see MILESTONES.md Known Gaps
+- [Phase 5 risk]: REMOVE_PERSON must atomically reassign orphaned items to 'shared' — if not, engine silently drops them and totals are wrong.
+- [Phase 7 risk]: Stale `billTotalCents` in TaxSection for % conversion — App.tsx must pass as prop from last useMemo result; TaxSection must not re-derive it locally.
 
 ## Session Continuity
 
-Last session: 2026-03-17T10:32:08.853Z
-Stopped at: Completed 03-summary-and-copy/03-03-PLAN.md
+Last session: 2026-03-21
+Stopped at: v2.0 roadmap created — ready to plan Phase 4
 Resume file: None

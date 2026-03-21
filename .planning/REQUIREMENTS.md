@@ -65,18 +65,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INT-01 | Phase ? | Pending |
-| SUMM-03 | Phase ? | Pending |
-| PEOP-02 | Phase ? | Pending |
-| ITEM-04 | Phase ? | Pending |
-| TIP-04 | Phase ? | Pending |
-| TAX-03 | Phase ? | Pending |
+| INT-01 | Phase 4 | Pending |
+| SUMM-03 | Phase 4 | Pending |
+| ITEM-04 | Phase 5 | Pending |
+| PEOP-02 | Phase 5 | Pending |
+| TIP-04 | Phase 6 | Pending |
+| TAX-03 | Phase 7 | Pending |
 
 **Coverage:**
 - v2.0 requirements: 6 total
-- Mapped to phases: 0
-- Unmapped: 6 ⚠️
+- Mapped to phases: 6
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-21*
-*Last updated: 2026-03-21 after initial definition*
+*Last updated: 2026-03-21 after v2.0 roadmap creation*
