@@ -23,7 +23,7 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
 **Milestone Goal:** Let users fix mistakes and customize tip/tax inputs so a dinner split can be completed without starting over.
 
 - [ ] **Phase 4: Baseline Fixes and Engine Extension** - Fix TAX-01 prop drift and add rounding note to engine and summary
-- [ ] **Phase 5: Remove Capabilities** - Users can remove items and people from the bill
+- [x] **Phase 5: Remove Capabilities** - Users can remove items and people from the bill (completed 2026-03-21)
 - [ ] **Phase 6: Flexible Tip Input** - Users can enter a custom tip percentage
 - [ ] **Phase 7: Tax as Percentage Mode** - Users can enter tax as a percentage of the bill total
 
@@ -88,6 +88,6 @@ Plans:
 | 2. Input UI | v1.0 | 6/6 | Complete | 2026-03-17 |
 | 3. Summary and Copy | v1.0 | 3/3 | Complete | 2026-03-17 |
 | 4. Baseline Fixes and Engine Extension | 1/2 | In Progress|  | - |
-| 5. Remove Capabilities | 2/3 | In Progress|  | - |
+| 5. Remove Capabilities | 3/3 | Complete   | 2026-03-21 | - |
 | 6. Flexible Tip Input | v2.0 | 0/? | Not started | - |
 | 7. Tax as Percentage Mode | v2.0 | 0/? | Not started | - |
