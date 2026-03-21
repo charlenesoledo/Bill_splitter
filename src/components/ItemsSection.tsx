@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { parseDollarsToCents } from '@/lib/parseDollarsToCents'
+import { X } from 'lucide-react'
 
 interface ItemsSectionProps {
   people: Person[]
@@ -125,8 +126,16 @@ export default function ItemsSection({ people, items, dispatch }: ItemsSectionPr
                 : people.find(p => p.id === item.assignedTo)?.name ?? 'Unknown'
             const dollars = (item.priceCents / 100).toFixed(2)
             return (
-              <li key={item.id} className="text-foreground">
-                {item.name} — ${dollars} ({assignedLabel})
+              <li key={item.id} className="flex items-center justify-between text-foreground">
+                <span>{item.name} — ${dollars} ({assignedLabel})</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() => dispatch({ type: 'REMOVE_ITEM', id: item.id })}
+                  className="text-muted-foreground hover:text-foreground ml-2 shrink-0"
+                >
+                  <X size={14} />
+                </button>
               </li>
             )
           })}
