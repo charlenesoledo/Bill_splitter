@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { Dispatch } from 'react'
 import type { TaxSplitMode } from '@/engine/types'
 import type { BillAction } from '@/App'
@@ -13,8 +13,14 @@ interface TaxSectionProps {
   dispatch: Dispatch<BillAction>
 }
 
-export default function TaxSection({ taxCents: _taxCents, taxSplitMode, dispatch }: TaxSectionProps) {
-  const [display, setDisplay] = useState('')
+export default function TaxSection({ taxCents, taxSplitMode, dispatch }: TaxSectionProps) {
+  const [display, setDisplay] = useState(() => taxCents === 0 ? '' : (taxCents / 100).toFixed(2))
+
+  useEffect(() => {
+    // Sync display when external state resets taxCents to 0 (e.g., form clear)
+    // Guard: only reset on zero — do NOT overwrite mid-session user-typed value
+    if (taxCents === 0) setDisplay('')
+  }, [taxCents])
 
   function handleBlur() {
     dispatch({ type: 'SET_TAX_CENTS', taxCents: parseDollarsToCents(display) })
