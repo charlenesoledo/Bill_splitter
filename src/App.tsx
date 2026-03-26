@@ -22,7 +22,7 @@ export type BillAction =
 const initialState: BillInput = {
   people: [],
   items: [],
-  tipPercent: 15,
+  tipPercent: 0,
   tipSplitMode: 'equal',
   taxCents: 0,
   taxSplitMode: 'proportional',
