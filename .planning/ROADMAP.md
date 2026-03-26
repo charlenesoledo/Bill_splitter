@@ -67,7 +67,10 @@ Plans:
   1. User can type a custom tip percentage alongside the 15/18/20% preset buttons and the totals recalculate on blur
   2. Entering a custom tip percentage does not cause mid-type input snapback or jank
   3. Non-numeric or out-of-range custom tip input falls back gracefully (no crash, no NaN in totals)
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 06-01-PLAN.md — Add custom tip % input to TipSection with blur-dispatch and preset-custom interaction (TIP-04)
 
 ### Phase 7: Tax as Percentage Mode
 **Goal**: Users can enter tax as a percentage from the receipt so they do not need to do mental math to convert it to a dollar amount
