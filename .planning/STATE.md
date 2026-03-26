@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
 status: planning
-stopped_at: Phase 6 context gathered
-last_updated: "2026-03-26T16:01:36.363Z"
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-26T16:30:30.111Z"
 last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
   total_phases: 4
-  completed_phases: 2
-  total_plans: 5
-  completed_plans: 5
+  completed_phases: 3
+  total_plans: 6
+  completed_plans: 6
   percent: 30
 ---
 
@@ -60,6 +60,7 @@ Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shi
 | Phase 05-remove-capabilities P01 | 5 | 3 tasks | 4 files |
 | Phase 05-remove-capabilities P02 | 1 | 1 tasks | 1 files |
 | Phase 05-remove-capabilities P03 | 3 | 3 tasks | 2 files |
+| Phase 06-flexible-tip-input P01 | 2 sessions | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,9 @@ Recent decisions affecting current work:
 - [Phase 05-02]: Used 'shared' as const in orphan remap to satisfy assignedTo: string | 'shared' without type widening
 - [Phase 05-03]: type='button' is non-negotiable on ItemsSection remove button — items list inside the add-item form, omitting it triggers handleSubmit
 - [Phase 05-03]: key prop moved from Badge to outer wrapper div in PeopleSection — React keys must sit on outermost element in map
+- [Phase 06-01]: customDisplay local state drives custom tip input — dispatches only on blur, preventing mid-type snapback (mirrors TaxSection pattern)
+- [Phase 06-01]: activePreset = PRESETS.includes(tipPercent) && customDisplay === '' — preset visually inactive when custom field has text
+- [Phase 06-01]: tipPercent initial state changed from 15 to 0 — no preset selected on load, custom input is the default entry path
 
 ### Pending Todos
 
@@ -93,6 +97,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T16:01:36.361Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-flexible-tip-input/06-CONTEXT.md
+Last session: 2026-03-26T16:30:30.109Z
+Stopped at: Completed 06-01-PLAN.md
+Resume file: None

@@ -14,7 +14,7 @@ Requirements for milestone v2.0 Edit & Flexibility. Each maps to roadmap phases.
 
 ### Tip
 
-- [ ] **TIP-04**: User can enter a custom tip percentage alongside the preset options
+- [x] **TIP-04**: User can enter a custom tip percentage alongside the preset options
 
 ### Tax
 
@@ -69,7 +69,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SUMM-03 | Phase 4 | Pending |
 | ITEM-04 | Phase 5 | Complete |
 | PEOP-02 | Phase 5 | Complete |
-| TIP-04 | Phase 6 | Pending |
+| TIP-04 | Phase 6 | Complete |
 | TAX-03 | Phase 7 | Pending |
 
 **Coverage:**

@@ -24,7 +24,7 @@ Full archive: `.planning/milestones/v1.0-ROADMAP.md`
 
 - [ ] **Phase 4: Baseline Fixes and Engine Extension** - Fix TAX-01 prop drift and add rounding note to engine and summary
 - [x] **Phase 5: Remove Capabilities** - Users can remove items and people from the bill (completed 2026-03-21)
-- [ ] **Phase 6: Flexible Tip Input** - Users can enter a custom tip percentage
+- [x] **Phase 6: Flexible Tip Input** - Users can enter a custom tip percentage (completed 2026-03-26)
 - [ ] **Phase 7: Tax as Percentage Mode** - Users can enter tax as a percentage of the bill total
 
 ## Phase Details
@@ -92,5 +92,5 @@ Plans:
 | 3. Summary and Copy | v1.0 | 3/3 | Complete | 2026-03-17 |
 | 4. Baseline Fixes and Engine Extension | 1/2 | In Progress|  | - |
 | 5. Remove Capabilities | 3/3 | Complete   | 2026-03-21 | - |
-| 6. Flexible Tip Input | v2.0 | 0/? | Not started | - |
+| 6. Flexible Tip Input | 1/1 | Complete   | 2026-03-26 | - |
 | 7. Tax as Percentage Mode | v2.0 | 0/? | Not started | - |
