@@ -29,7 +29,8 @@ Every person at the table gets an accurate, fair total — accounting for what t
 
 ### Active
 
-- [ ] Rounding note shown ("Alice absorbs the extra $0.01") — v3.0 (engine + component implemented in v2.0 but not verified as requirement)
+- [ ] Remove rounding note from UI (confuses users; engine math stays correct) — v3.0
+- [ ] Deploy app publicly on Vercel (free subdomain) — v3.0
 
 ### Out of Scope
 
@@ -40,13 +41,14 @@ Every person at the table gets an accurate, fair total — accounting for what t
 - Bill history — no persistence needed
 - User accounts / auth — adds friction, out of scope
 - Partial sharing by subset of people — UI complexity spike, defer to v3+
+- Rounding note display — removed in v3.0 (confuses end users; implementation detail not useful at the dinner table)
 
 ## Context
 
 Shipped v2.0 with ~2,335 LOC TypeScript.
 Tech stack: React 19, Vite 6, TypeScript 5, Tailwind CSS v4, Vitest, shadcn/ui.
 All tests passing. Human-verified on desktop and mobile.
-Known tech debt: no 02-VERIFICATION.md (Phase 2 v1.0); SUMM-03 rounding note implemented but not formally verified.
+Known tech debt: no 02-VERIFICATION.md (Phase 2 v1.0). Rounding note removed from UI in v3.0 (was implemented but product decision reversed — confuses end users).
 
 ## Constraints
 
@@ -75,5 +77,13 @@ Known tech debt: no 02-VERIFICATION.md (Phase 2 v1.0); SUMM-03 rounding note imp
 | taxInputMode local state ('$' \| '%') in TaxSection | Mode is display concern, not bill state | ✓ Good — keeps BillState engine-focused |
 | Mode switch clears display and engine value | Stale dollar amount shouldn't persist when switching to % | ✓ Good — prevents confusing stale calculations |
 
+## Current Milestone: v3.0 Go Public
+
+**Goal:** Remove confusing UI noise and deploy the app live for anyone to use.
+
+**Target features:**
+- Remove rounding note from UI
+- Deploy publicly on Vercel (free subdomain)
+
 ---
-*Last updated: 2026-03-27 after v2.0 milestone*
+*Last updated: 2026-03-27 after v3.0 milestone start*
