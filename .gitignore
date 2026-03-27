@@ -1,0 +1,8 @@
+# Build output
+dist/
+
+# Vercel
+.vercel
+
+# Dependencies
+node_modules/
