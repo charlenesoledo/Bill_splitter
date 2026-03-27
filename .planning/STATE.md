@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
 status: planning
-stopped_at: Completed 07-01-PLAN.md
-last_updated: "2026-03-27T08:53:43.423Z"
+stopped_at: Completed 07-02-PLAN.md
+last_updated: "2026-03-27T09:09:15.159Z"
 last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
   percent: 30
 ---
 
@@ -62,6 +62,7 @@ Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shi
 | Phase 05-remove-capabilities P03 | 3 | 3 tasks | 2 files |
 | Phase 06-flexible-tip-input P01 | 2 sessions | 3 tasks | 3 files |
 | Phase 07-tax-as-percentage-mode P01 | 1 | 1 tasks | 1 files |
+| Phase 07-tax-as-percentage-mode P02 | 15 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [Phase 06-01]: tipPercent initial state changed from 15 to 0 — no preset selected on load, custom input is the default entry path
 - [Phase 07-01]: All TAX-03 render calls use billTotalCents=10000 — makes math verifiable: 8.5% = exactly 850 cents, 150% clamped = exactly 10000 cents
 - [Phase 07-01]: Used @ts-expect-error on TAX-03 render calls — TaxSection does not yet accept billTotalCents prop; suppresses type error without breaking existing tests
+- [Phase 07-02]: billTotalCents derived from billInput.items directly (not calculateBill result) — calculateBill returns null before people are added, causing silent failures in tax % entry
+- [Phase 07-02]: taxInputMode kept as local state in TaxSection — no need to persist in reducer; switching modes dispatches SET_TAX_CENTS: 0 and clears display to prevent stale value re-interpretation
 
 ### Pending Todos
 
@@ -100,6 +103,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T08:53:43.422Z
-Stopped at: Completed 07-01-PLAN.md
+Last session: 2026-03-27T09:09:15.157Z
+Stopped at: Completed 07-02-PLAN.md
 Resume file: None
