@@ -148,23 +148,22 @@ describe('SummarySection (SUMM-02 — clipboard copy)', () => {
   })
 })
 
-describe('SummarySection (SUMM-03 — rounding note)', () => {
-  it('renders rounding note text below grand total when roundingNote is non-null', () => {
+describe('SummarySection (SUMM-04 — no rounding note)', () => {
+  it('renders no rounding note when roundingNote is null', () => {
+    render(<SummarySection result={sampleResult} />)
+    expect(screen.queryByText(/^Rounding:/)).not.toBeInTheDocument()
+  })
+
+  it('renders no rounding note even when roundingNote is non-null', () => {
     const resultWithNote: BillResult = {
       ...sampleResult,
       roundingNote: 'Rounding: Alice +$0.01',
     }
     render(<SummarySection result={resultWithNote} />)
-    expect(screen.getByText('Rounding: Alice +$0.01')).toBeInTheDocument()
-  })
-
-  it('renders nothing for rounding when roundingNote is null', () => {
-    render(<SummarySection result={sampleResult} />)
-    // roundingNote is null on sampleResult — no "Rounding:" text should appear
     expect(screen.queryByText(/^Rounding:/)).not.toBeInTheDocument()
   })
 
-  it('clipboard copy includes rounding note as final line when roundingNote is non-null', async () => {
+  it('clipboard copy never includes rounding note even when roundingNote is non-null', async () => {
     const resultWithNote: BillResult = {
       ...sampleResult,
       roundingNote: 'Rounding: Sarah +$0.01',
@@ -175,7 +174,7 @@ describe('SummarySection (SUMM-03 — rounding note)', () => {
       await Promise.resolve()
     })
     expect(writeTextMock).toHaveBeenCalledWith(
-      'Bill split:\nSarah: $34.50\nMarcus: $28.00\nTotal: $62.50\nRounding: Sarah +$0.01'
+      'Bill split:\nSarah: $34.50\nMarcus: $28.00\nTotal: $62.50'
     )
   })
 })
