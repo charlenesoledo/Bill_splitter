@@ -48,7 +48,10 @@ Full archive: `.planning/milestones/v2.0-ROADMAP.md`
   1. The summary panel shows no "Rounding: [person] +$0.01" line for any bill scenario
   2. Copying the summary to clipboard produces text with no rounding note line
   3. Per-person totals still sum correctly to the bill total (engine math unchanged)
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 08-01-PLAN.md — Replace SUMM-03 tests with SUMM-04 tests (RED), then delete both rounding-note display sites from SummarySection.tsx (GREEN)
 
 ### Phase 9: Deploy to Vercel
 **Goal**: Anyone with the URL can open and use the app from their phone or browser
@@ -75,5 +78,5 @@ Phases execute in numeric order: 8 → 9
 | 5. Remove Capabilities | v2.0 | 3/3 | Complete | 2026-03-21 |
 | 6. Flexible Tip Input | v2.0 | 1/1 | Complete | 2026-03-26 |
 | 7. Tax as Percentage Mode | v2.0 | 2/2 | Complete | 2026-03-27 |
-| 8. Remove Rounding Note | v3.0 | 0/TBD | Not started | - |
+| 8. Remove Rounding Note | v3.0 | 0/1 | Not started | - |
 | 9. Deploy to Vercel | v3.0 | 0/TBD | Not started | - |
