@@ -4,7 +4,7 @@ milestone: v3.0
 milestone_name: Go Public
 status: planning
 stopped_at: Completed 08-remove-rounding-note/08-01-PLAN.md
-last_updated: "2026-03-27T10:18:41.886Z"
+last_updated: "2026-03-27T10:21:33.597Z"
 last_activity: 2026-03-27 — v3.0 roadmap created
 progress:
   total_phases: 2

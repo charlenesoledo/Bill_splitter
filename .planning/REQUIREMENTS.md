@@ -7,7 +7,7 @@
 
 ### Summary
 
-- [ ] **SUMM-04**: Summary shows no rounding note (no "Rounding: Alice +$0.01" text in display or clipboard copy)
+- [x] **SUMM-04**: Summary shows no rounding note (no "Rounding: Alice +$0.01" text in display or clipboard copy)
 
 ### Deployment
 
@@ -30,7 +30,7 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SUMM-04 | Phase 8 | Pending |
+| SUMM-04 | Phase 8 | Complete |
 | DEPLOY-01 | Phase 9 | Pending |
 | DEPLOY-02 | Phase 9 | Pending |
 
