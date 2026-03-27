@@ -70,6 +70,12 @@ export function billReducer(state: BillInput, action: BillAction): BillInput {
 export default function App() {
   const [billInput, dispatch] = useReducer(billReducer, initialState)
 
+  // Derived independently so it works even when calculateBill returns null (no people yet)
+  const billTotalCents = useMemo(
+    () => billInput.items.reduce((sum, item) => sum + item.priceCents, 0),
+    [billInput.items]
+  )
+
   // calculateBill only when people exist — avoids divide-by-zero in proportional splits
   const result = useMemo(
     () => (billInput.people.length > 0 ? calculateBill(billInput) : null),
@@ -87,7 +93,7 @@ export default function App() {
 
         <TipSection tipPercent={billInput.tipPercent} tipSplitMode={billInput.tipSplitMode} dispatch={dispatch} />
 
-        <TaxSection taxCents={billInput.taxCents} taxSplitMode={billInput.taxSplitMode} dispatch={dispatch} />
+        <TaxSection taxCents={billInput.taxCents} taxSplitMode={billInput.taxSplitMode} billTotalCents={billTotalCents} dispatch={dispatch} />
 
         <SummarySection result={result} />
       </div>
