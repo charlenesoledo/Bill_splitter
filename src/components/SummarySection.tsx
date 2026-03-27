@@ -20,7 +20,6 @@ export default function SummarySection({ result }: SummarySectionProps) {
       'Bill split:',
       ...result.perPerson.map(pt => `${pt.name}: ${formatCents(pt.totalCents)}`),
       `Total: ${formatCents(result.grandTotalCents)}`,
-      ...(result.roundingNote ? [result.roundingNote] : []),
     ]
     try {
       await navigator.clipboard.writeText(lines.join('\n'))
@@ -71,11 +70,6 @@ export default function SummarySection({ result }: SummarySectionProps) {
             <span>Total</span>
             <span className="ml-auto tabular-nums">{formatCents(result.grandTotalCents)}</span>
           </div>
-          {result.roundingNote && (
-            <p className="text-sm text-muted-foreground mt-1">
-              {result.roundingNote}
-            </p>
-          )}
         </>
       )}
       <Button
