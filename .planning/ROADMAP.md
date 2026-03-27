@@ -81,7 +81,11 @@ Plans:
   2. User enters a tax percentage and each person's total reflects the correct tax amount derived from the bill subtotal
   3. Tax percentage is converted to integer cents before distribution — no floating-point rounding errors appear in totals
   4. Switching between tax input modes clears the previous value so stale data does not persist
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 07-01-PLAN.md — Wave 0: Write failing TAX-03 tests for % mode behaviors (TDD RED phase)
+- [ ] 07-02-PLAN.md — Thread billTotalCents prop and implement % mode in TaxSection (GREEN phase + human verify)
 
 ## Progress
 
@@ -93,4 +97,4 @@ Plans:
 | 4. Baseline Fixes and Engine Extension | 1/2 | In Progress|  | - |
 | 5. Remove Capabilities | 3/3 | Complete   | 2026-03-21 | - |
 | 6. Flexible Tip Input | 1/1 | Complete   | 2026-03-26 | - |
-| 7. Tax as Percentage Mode | v2.0 | 0/? | Not started | - |
+| 7. Tax as Percentage Mode | v2.0 | 0/2 | Not started | - |
