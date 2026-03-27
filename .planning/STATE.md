@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Go Public
-status: in_progress
-stopped_at: Roadmap created; Phase 8 ready to plan
-last_updated: "2026-03-27"
-last_activity: 2026-03-27 — v3.0 roadmap created (Phases 8-9)
+status: planning
+stopped_at: Completed 08-remove-rounding-note/08-01-PLAN.md
+last_updated: "2026-03-27T10:18:41.886Z"
+last_activity: 2026-03-27 — v3.0 roadmap created
 progress:
   total_phases: 2
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  completed_phases: 1
+  total_plans: 1
+  completed_plans: 1
   percent: 0
 ---
 
@@ -51,6 +51,7 @@ Progress: [░░░░░░░░░░] 0% (v3.0 — 0/2 phases complete)
 - Trend: Stable
 
 *Updated after each plan completion*
+| Phase 08-remove-rounding-note P01 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -62,6 +63,8 @@ Recent decisions affecting current work:
 - [v2.0]: roundingNote added to engine and BillResult type; SummarySection renders it — Phase 8 must remove this display without touching engine logic
 - [Phase 07-02]: billTotalCents derived from billInput.items directly — calculateBill returns null before people added
 - [Phase 07-02]: taxInputMode kept as local state in TaxSection — no need to persist in reducer
+- [Phase 08-remove-rounding-note]: Hide roundingNote at UI layer only — BillResult.roundingNote field stays on engine type, engine logic untouched
+- [Phase 08-remove-rounding-note]: Replaced SUMM-03 (asserts note IS rendered) with SUMM-04 (asserts note is NEVER rendered) — inversion tests confirm removal
 
 ### Pending Todos
 
@@ -73,6 +76,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-27
-Stopped at: Roadmap created for v3.0; no plans written yet
+Last session: 2026-03-27T10:18:41.884Z
+Stopped at: Completed 08-remove-rounding-note/08-01-PLAN.md
 Resume file: None
