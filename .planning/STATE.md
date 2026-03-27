@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
 status: planning
-stopped_at: Completed 06-01-PLAN.md
-last_updated: "2026-03-26T16:35:07.521Z"
+stopped_at: Completed 07-01-PLAN.md
+last_updated: "2026-03-27T08:53:43.423Z"
 last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
   percent: 30
 ---
 
@@ -61,6 +61,7 @@ Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shi
 | Phase 05-remove-capabilities P02 | 1 | 1 tasks | 1 files |
 | Phase 05-remove-capabilities P03 | 3 | 3 tasks | 2 files |
 | Phase 06-flexible-tip-input P01 | 2 sessions | 3 tasks | 3 files |
+| Phase 07-tax-as-percentage-mode P01 | 1 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,8 @@ Recent decisions affecting current work:
 - [Phase 06-01]: customDisplay local state drives custom tip input — dispatches only on blur, preventing mid-type snapback (mirrors TaxSection pattern)
 - [Phase 06-01]: activePreset = PRESETS.includes(tipPercent) && customDisplay === '' — preset visually inactive when custom field has text
 - [Phase 06-01]: tipPercent initial state changed from 15 to 0 — no preset selected on load, custom input is the default entry path
+- [Phase 07-01]: All TAX-03 render calls use billTotalCents=10000 — makes math verifiable: 8.5% = exactly 850 cents, 150% clamped = exactly 10000 cents
+- [Phase 07-01]: Used @ts-expect-error on TAX-03 render calls — TaxSection does not yet accept billTotalCents prop; suppresses type error without breaking existing tests
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T16:30:30.109Z
-Stopped at: Completed 06-01-PLAN.md
+Last session: 2026-03-27T08:53:43.422Z
+Stopped at: Completed 07-01-PLAN.md
 Resume file: None

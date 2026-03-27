@@ -97,4 +97,4 @@ Plans:
 | 4. Baseline Fixes and Engine Extension | 1/2 | In Progress|  | - |
 | 5. Remove Capabilities | 3/3 | Complete   | 2026-03-21 | - |
 | 6. Flexible Tip Input | 1/1 | Complete   | 2026-03-26 | - |
-| 7. Tax as Percentage Mode | v2.0 | 0/2 | Not started | - |
+| 7. Tax as Percentage Mode | 1/2 | In Progress|  | - |
