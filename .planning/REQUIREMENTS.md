@@ -11,8 +11,8 @@
 
 ### Deployment
 
-- [ ] **DEPLOY-01**: App is publicly accessible via a Vercel URL
-- [ ] **DEPLOY-02**: Production build is correctly configured (Vite base path, build output matches Vercel expectations)
+- [x] **DEPLOY-01**: App is publicly accessible via a Vercel URL
+- [x] **DEPLOY-02**: Production build is correctly configured (Vite base path, build output matches Vercel expectations)
 
 ## Future Requirements
 
@@ -31,8 +31,8 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | SUMM-04 | Phase 8 | Complete |
-| DEPLOY-01 | Phase 9 | Pending |
-| DEPLOY-02 | Phase 9 | Pending |
+| DEPLOY-01 | Phase 9 | Complete |
+| DEPLOY-02 | Phase 9 | Complete |
 
 **Coverage:**
 - v3.0 requirements: 3 total

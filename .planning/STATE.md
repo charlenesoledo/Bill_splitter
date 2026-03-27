@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v3.0
 milestone_name: Go Public
 status: planning
-stopped_at: Completed 08-remove-rounding-note/08-01-PLAN.md
-last_updated: "2026-03-27T10:21:33.597Z"
+stopped_at: "Checkpoint: Task 2 of 09-01-PLAN.md — awaiting GitHub push"
+last_updated: "2026-03-27T10:39:07.309Z"
 last_activity: 2026-03-27 — v3.0 roadmap created
 progress:
   total_phases: 2
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
   percent: 0
 ---
 
@@ -65,6 +65,9 @@ Recent decisions affecting current work:
 - [Phase 07-02]: taxInputMode kept as local state in TaxSection — no need to persist in reducer
 - [Phase 08-remove-rounding-note]: Hide roundingNote at UI layer only — BillResult.roundingNote field stays on engine type, engine logic untouched
 - [Phase 08-remove-rounding-note]: Replaced SUMM-03 (asserts note IS rendered) with SUMM-04 (asserts note is NEVER rendered) — inversion tests confirm removal
+- [Phase 09-deploy-to-vercel]: No base: path in vite.config.ts — Vercel auto-detects build settings from vite in devDependencies
+- [Phase 09-deploy-to-vercel]: No cleanUrls in vercel.json — conflicts with destination: /index.html rewrite pattern
+- [Phase 09-deploy-to-vercel]: SPA rewrite: vercel.json routes /(.*) to /index.html so client-side routing works on direct URL access
 
 ### Pending Todos
 
@@ -76,6 +79,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-27T10:18:41.884Z
-Stopped at: Completed 08-remove-rounding-note/08-01-PLAN.md
+Last session: 2026-03-27T10:39:00.845Z
+Stopped at: Checkpoint: Task 2 of 09-01-PLAN.md — awaiting GitHub push
 Resume file: None

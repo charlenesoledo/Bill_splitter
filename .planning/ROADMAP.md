@@ -36,7 +36,7 @@ Full archive: `.planning/milestones/v2.0-ROADMAP.md`
 **Milestone Goal:** Remove confusing UI noise and deploy the app live for anyone to use.
 
 - [x] **Phase 8: Remove Rounding Note** - Strip rounding note from summary display and clipboard copy (completed 2026-03-27)
-- [ ] **Phase 9: Deploy to Vercel** - Configure production build and publish the app publicly
+- [x] **Phase 9: Deploy to Vercel** - Configure production build and publish the app publicly (completed 2026-03-27)
 
 ## Phase Details
 
@@ -82,4 +82,4 @@ Phases execute in numeric order: 8 → 9
 | 6. Flexible Tip Input | v2.0 | 1/1 | Complete | 2026-03-26 |
 | 7. Tax as Percentage Mode | v2.0 | 2/2 | Complete | 2026-03-27 |
 | 8. Remove Rounding Note | v3.0 | 1/1 | Complete | 2026-03-27 |
-| 9. Deploy to Vercel | v3.0 | 0/1 | Not started | - |
+| 9. Deploy to Vercel | 1/1 | Complete   | 2026-03-27 | - |
