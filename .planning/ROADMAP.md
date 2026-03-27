@@ -62,7 +62,10 @@ Plans:
   2. All assets (JS, CSS, fonts) load correctly — no 404s on static resources
   3. The app works end-to-end on mobile (add people, items, see totals) at the live URL
   4. Production build output matches what Vercel serves (Vite base path configured correctly)
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 09-01-PLAN.md — Prepare deployment config files (.gitignore, vercel.json, index.html title), push to GitHub, import to Vercel and verify live URL
 
 ## Progress
 
@@ -78,5 +81,5 @@ Phases execute in numeric order: 8 → 9
 | 5. Remove Capabilities | v2.0 | 3/3 | Complete | 2026-03-21 |
 | 6. Flexible Tip Input | v2.0 | 1/1 | Complete | 2026-03-26 |
 | 7. Tax as Percentage Mode | v2.0 | 2/2 | Complete | 2026-03-27 |
-| 8. Remove Rounding Note | 1/1 | Complete   | 2026-03-27 | - |
-| 9. Deploy to Vercel | v3.0 | 0/TBD | Not started | - |
+| 8. Remove Rounding Note | v3.0 | 1/1 | Complete | 2026-03-27 |
+| 9. Deploy to Vercel | v3.0 | 0/1 | Not started | - |
