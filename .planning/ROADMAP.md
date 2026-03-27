@@ -4,6 +4,7 @@
 
 - ✅ **v1.0 MVP** — Phases 1-3 (shipped 2026-03-17)
 - ✅ **v2.0 Edit & Flexibility** — Phases 4-7 (shipped 2026-03-27)
+- 🚧 **v3.0 Go Public** — Phases 8-9 (in progress)
 
 ## Phases
 
@@ -30,7 +31,40 @@ Full archive: `.planning/milestones/v2.0-ROADMAP.md`
 
 </details>
 
+### 🚧 v3.0 Go Public (In Progress)
+
+**Milestone Goal:** Remove confusing UI noise and deploy the app live for anyone to use.
+
+- [ ] **Phase 8: Remove Rounding Note** - Strip rounding note from summary display and clipboard copy
+- [ ] **Phase 9: Deploy to Vercel** - Configure production build and publish the app publicly
+
+## Phase Details
+
+### Phase 8: Remove Rounding Note
+**Goal**: The summary screen and clipboard output are clean — no rounding implementation detail exposed to users
+**Depends on**: Phase 7
+**Requirements**: SUMM-04
+**Success Criteria** (what must be TRUE):
+  1. The summary panel shows no "Rounding: [person] +$0.01" line for any bill scenario
+  2. Copying the summary to clipboard produces text with no rounding note line
+  3. Per-person totals still sum correctly to the bill total (engine math unchanged)
+**Plans**: TBD
+
+### Phase 9: Deploy to Vercel
+**Goal**: Anyone with the URL can open and use the app from their phone or browser
+**Depends on**: Phase 8
+**Requirements**: DEPLOY-01, DEPLOY-02
+**Success Criteria** (what must be TRUE):
+  1. The app loads at a public Vercel URL without errors
+  2. All assets (JS, CSS, fonts) load correctly — no 404s on static resources
+  3. The app works end-to-end on mobile (add people, items, see totals) at the live URL
+  4. Production build output matches what Vercel serves (Vite base path configured correctly)
+**Plans**: TBD
+
 ## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 8 → 9
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
@@ -41,3 +75,5 @@ Full archive: `.planning/milestones/v2.0-ROADMAP.md`
 | 5. Remove Capabilities | v2.0 | 3/3 | Complete | 2026-03-21 |
 | 6. Flexible Tip Input | v2.0 | 1/1 | Complete | 2026-03-26 |
 | 7. Tax as Percentage Mode | v2.0 | 2/2 | Complete | 2026-03-27 |
+| 8. Remove Rounding Note | v3.0 | 0/TBD | Not started | - |
+| 9. Deploy to Vercel | v3.0 | 0/TBD | Not started | - |
