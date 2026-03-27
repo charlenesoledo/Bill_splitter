@@ -1,5 +1,23 @@
 # Milestones
 
+## v2.0 Edit & Flexibility (Shipped: 2026-03-27)
+
+**Phases completed:** 4 phases (4-7), 8 plans
+**LOC:** ~2,335 TypeScript
+**Timeline:** 2026-03-21 → 2026-03-27 (6 days)
+
+**Key accomplishments:**
+- Fixed TaxSection prop drift (INT-01) — `taxCents` now initializes display state via `useEffect`, resolving broken prop contract from v1.0
+- Added `roundingNote` to engine and `BillResult` type — SummarySection renders rounding explanation verbatim
+- Remove person and item capabilities (ITEM-04, PEOP-02) — X buttons on badges/rows; orphaned items reassign to "shared"
+- Custom tip percentage input (TIP-04) — blur-dispatch prevents snap-back; preset-custom mutual deselection; NaN/range fallback
+- Tax as percentage mode (TAX-03) — `$`/`%` toggle; `billTotalCents` threaded from App.tsx; integer-cent conversion; mode switch clears stale values
+
+**Known Gaps (accepted as tech debt):**
+- SUMM-03: Rounding note logic is implemented in the engine but the requirement checkbox was not checked off — full verification not completed
+
+---
+
 ## v1.0 MVP (Shipped: 2026-03-17)
 
 **Phases completed:** 3 phases, 11 plans

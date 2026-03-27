@@ -2,35 +2,34 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Edit & Flexibility
-status: planning
-stopped_at: Completed 07-02-PLAN.md
-last_updated: "2026-03-27T09:19:28.065Z"
-last_activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
+status: complete
+stopped_at: v2.0 milestone archived
+last_updated: "2026-03-27"
+last_activity: 2026-03-27 — v2.0 milestone shipped and archived
 progress:
-  total_phases: 4
-  completed_phases: 4
-  total_plans: 8
-  completed_plans: 8
-  percent: 30
+  total_phases: 7
+  completed_phases: 7
+  total_plans: 19
+  completed_plans: 19
+  percent: 100
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-03-21)
+See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** Every person at the table gets an accurate, fair total — accounting for what they ordered, shared items, tip, and tax — in under two minutes.
-**Current focus:** Phase 4 — Baseline Fixes and Engine Extension
+**Current focus:** Planning next milestone
 
 ## Current Position
 
-Phase: 4 of 7 (Baseline Fixes and Engine Extension)
-Plan: 0 of ? in current phase
-Status: Ready to plan
-Last activity: 2026-03-21 — v2.0 roadmap created; phases 4-7 defined
+Phase: All phases complete (v1.0 + v2.0 shipped)
+Status: Milestone complete — ready for next milestone
+Last activity: 2026-03-27 — v2.0 archived; ROADMAP.md collapsed; REQUIREMENTS.md deleted
 
-Progress: [███░░░░░░░] 30% (3/7 phases complete — v1.0 shipped)
+Progress: [██████████] 100% (7/7 phases complete)
 
 ## Performance Metrics
 
