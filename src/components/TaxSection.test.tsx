@@ -87,3 +87,90 @@ describe('TaxSection (INT-01 — prop sync)', () => {
     expect(input.value).toBe('')
   })
 })
+
+describe('TaxSection (TAX-03 — tax % mode)', () => {
+  const BILL_TOTAL = 10000 // $100.00 — makes math verifiable: 8.5% = 850 cents exactly
+
+  it('renders mode toggle with "$" and "%" options', () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    expect(screen.getByRole('radio', { name: '$' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: '%' })).toBeInTheDocument()
+  })
+
+  it('dollar mode is selected by default', () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    expect(screen.getByRole('radio', { name: '$' })).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it('dollar mode: blur dispatches SET_TAX_CENTS via parseDollarsToCents (unchanged)', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    const input = screen.getByPlaceholderText('0.00')
+    await userEvent.type(input, '8.50')
+    await userEvent.tab()
+    expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_CENTS', taxCents: 850 })
+  })
+
+  it('% mode: blur dispatches SET_TAX_CENTS = Math.round(percent * billTotalCents / 100)', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('radio', { name: '%' }))
+    const input = screen.getByPlaceholderText('0')
+    await userEvent.type(input, '8.5')
+    await userEvent.tab()
+    // 8.5% of $100.00 = Math.round(8.5 * 10000 / 100) = Math.round(850) = 850
+    expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_CENTS', taxCents: 850 })
+  })
+
+  it('% mode: dispatched taxCents is an integer (no float dispatch)', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('radio', { name: '%' }))
+    const input = screen.getByPlaceholderText('0')
+    await userEvent.type(input, '8.5')
+    await userEvent.tab()
+    const call = dispatch.mock.calls.find(c => c[0].type === 'SET_TAX_CENTS')
+    expect(call).toBeDefined()
+    expect(Number.isInteger(call![0].taxCents)).toBe(true)
+  })
+
+  it('switching $ → % clears display and dispatches SET_TAX_CENTS: 0', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    const dollarInput = screen.getByPlaceholderText('0.00')
+    await userEvent.type(dollarInput, '8.50')
+    await userEvent.click(screen.getByRole('radio', { name: '%' }))
+    expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_CENTS', taxCents: 0 })
+  })
+
+  it('% mode: NaN/empty input falls back to 0 on blur', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('radio', { name: '%' }))
+    const input = screen.getByPlaceholderText('0')
+    await userEvent.type(input, 'abc')
+    await userEvent.tab()
+    expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_CENTS', taxCents: 0 })
+  })
+
+  it('% mode: percent clamped to [0, 100] — "150" dispatches 100% of billTotalCents', async () => {
+    const dispatch = vi.fn()
+    // @ts-expect-error billTotalCents not yet on TaxSection props — RED phase
+    render(<TaxSection taxCents={0} taxSplitMode="proportional" billTotalCents={BILL_TOTAL} dispatch={dispatch} />)
+    await userEvent.click(screen.getByRole('radio', { name: '%' }))
+    const input = screen.getByPlaceholderText('0')
+    await userEvent.type(input, '150')
+    await userEvent.tab()
+    // Clamped to 100%: Math.round(100 * 10000 / 100) = 10000
+    expect(dispatch).toHaveBeenCalledWith({ type: 'SET_TAX_CENTS', taxCents: 10000 })
+  })
+})
